@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#243b53">
+<title>French Word Trainer</title>
+<style>
+:root{--ink:#172b4d;--muted:#62748a;--blue:#315b86;--pale:#edf3f8;--line:#d9e2ec;--green:#16794b;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:850px;margin:0 auto;padding:28px 18px 56px}.hero{margin-bottom:22px}.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:800}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.08;margin:7px 0}.sub{color:var(--muted);margin:0}
+.tabs{display:flex;gap:8px;margin:24px 0 16px}.tab{border:1px solid var(--line);background:white;color:var(--ink);padding:10px 16px;border-radius:12px;font-weight:700;cursor:pointer}.tab.active{background:var(--blue);color:white;border-color:var(--blue)}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,28px);box-shadow:0 8px 28px #243b530c}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}.stat{background:var(--pale);padding:12px;border-radius:12px}.stat b{display:block;font-size:1.45rem}.stat span{font-size:.82rem;color:var(--muted)}
+.prompt-label{font-size:.82rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.08em}.prompt{font-size:clamp(1.8rem,7vw,2.6rem);font-weight:800;margin:8px 0 18px;overflow-wrap:anywhere}
+input,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:14px;font:inherit;color:var(--ink);background:white}input:focus,textarea:focus{outline:3px solid #315b8625;border-color:var(--blue)}
+.answer-row{display:flex;gap:10px}.answer-row input{flex:1;min-width:0}.btn{border:0;border-radius:12px;background:var(--blue);color:white;font:700 1rem inherit;padding:13px 18px;cursor:pointer}.btn.secondary{background:var(--pale);color:var(--ink);border:1px solid var(--line)}.btn.danger{background:#fff0ef;color:var(--red);border:1px solid #ffd5d2}
+button:disabled{opacity:.45;cursor:not-allowed}.feedback{min-height:48px;margin:14px 0 4px;font-weight:650}.good{color:var(--green)}.bad{color:var(--red)}.hint{color:var(--muted);font-size:.9rem}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.hidden{display:none!important}
+textarea{min-height:180px;resize:vertical}.help{background:var(--pale);padding:12px 14px;border-radius:12px;color:#40566f;font-size:.9rem;margin:12px 0 18px}
+.wordlist{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.word{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf1f5}.word small{color:var(--muted)}
+.notice{font-size:.88rem;color:var(--muted);margin-top:18px}
+@media(max-width:520px){main{padding:20px 13px 40px}.answer-row{flex-direction:column}.answer-row .btn{width:100%}.tabs .tab{flex:1;padding:10px 8px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:1.2rem}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero"><div class="eyebrow">Your personal vocabulary coach</div><h1>French Word Trainer 🇫🇷</h1><p class="sub">Build your word list, then practise one spelling at a time.</p></header>
+  <nav class="tabs" aria-label="App sections">
+    <button class="tab active" id="practiceTab">Practice</button>
+    <button class="tab" id="addTab">Add words</button>
+  </nav>
+  <section class="panel" id="practicePanel">
+    <div class="stats">
+      <div class="stat"><b id="total">0</b><span>Words in your list</span></div>
+      <div class="stat"><b id="correct">0</b><span>Correct this session</span></div>
+      <div class="stat"><b id="attempts">0</b><span>Attempts this session</span></div>
+    </div>
+    <div id="emptyState"><h2>Your first words are waiting!</h2><p class="hint">Add a few French words with their English meanings to begin.</p><button class="btn" id="emptyAdd">Add my first words</button></div>
+    <div id="quiz" class="hidden">
+      <div class="prompt-label">Translate into French</div>
+      <div class="prompt" id="question">—</div>
+      <form id="answerForm">
+        <div class="answer-row"><input id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the French word…" aria-label="Your French spelling" required><button class="btn" type="submit">Check spelling</button></div>
+      </form>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="actions"><button class="btn secondary" id="next" disabled>Next word →</button><button class="btn secondary" id="reveal">Show answer</button></div>
+      <p class="hint">Accents matter: for example, é is different from e. Uppercase and lowercase do not matter.</p>
+    </div>
+  </section>
+  <section class="panel hidden" id="addPanel">
+    <h2>Add French vocabulary</h2>
+    <p class="hint">Add as many words as you like. One word per line, using this format:</p>
+    <div class="help"><b>bonjour | hello</b><br>maison | house<br>école | school</div>
+    <textarea id="wordInput" placeholder="bonjour | hello&#10;maison | house&#10;école | school"></textarea>
+    <div class="actions"><button class="btn" id="saveWords">Save words</button><button class="btn secondary" id="cancelAdd">Back to practice</button></div>
+    <p class="feedback" id="addFeedback" aria-live="polite"></p>
+    <div class="wordlist"><h3>Your saved words <span class="hint" id="listCount"></span></h3><div id="wordList"></div><div class="actions"><button class="btn secondary" id="export">Export backup</button><label class="btn secondary" for="importFile" style="display:inline-flex;align-items:center;cursor:pointer">Import backup</label><input class="hidden" type="file" id="importFile" accept="application/json"><button class="btn danger" id="clearWords">Delete all words</button></div></div>
+  </section>
+  <p class="notice">Your list is saved in this browser on this device. Use Export backup to move your vocabulary to another device, then Import backup there.</p>
+</main>
+<script>
+const KEY='french-word-trainer-v1';
+let words=loadWords(), current=null, previous=null, answered=false, correct=0, attempts=0;
+function loadWords(){try{return JSON.parse(localStorage.getItem(KEY)||'[]').filter(x=>x&&x.fr&&x.en)}catch{return []}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(words))}
+function norm(s){return s.trim().toLocaleLowerCase('fr-FR').normalize('NFC')}
+function el(id){return document.getElementById(id)}
+function show(which){const practice=which==='practice';el('practicePanel').classList.toggle('hidden',!practice);el('addPanel').classList.toggle('hidden',practice);el('practiceTab').classList.toggle('active',practice);el('addTab').classList.toggle('active',!practice);if(!practice)renderList()}
+function updateStats(){el('total').textContent=words.length;el('correct').textContent=correct;el('attempts').textContent=attempts}
+function pickWord(){if(!words.length){current=null;el('emptyState').classList.remove('hidden');el('quiz').classList.add('hidden');updateStats();return}
+ let pool=words.filter(w=>w.fr!==previous);if(!pool.length)pool=words;current=pool[Math.floor(Math.random()*pool.length)];previous=current.fr;answered=false;
+ el('emptyState').classList.add('hidden');el('quiz').classList.remove('hidden');el('question').textContent=current.en;el('answer').value='';el('answer').disabled=false;el('answer').focus();el('feedback').textContent='';el('feedback').className='feedback';el('next').disabled=true;updateStats()}
+function checkAnswer(e){e.preventDefault();if(!current||answered)return;const value=el('answer').value;if(!value.trim())return;answered=true;attempts++;el('answer').disabled=true;el('next').disabled=false;
+ if(norm(value)===norm(current.fr)){correct++;el('feedback').textContent='✓ Correct! '+current.fr;el('feedback').className='feedback good'}
+ else{el('feedback').textContent='Not quite. Correct spelling: '+current.fr;el('feedback').className='feedback bad'}updateStats()}
+function renderList(){el('listCount').textContent='('+words.length+')';el('wordList').innerHTML='';if(!words.length){el('wordList').textContent='No words saved yet.';return}
+ words.forEach((w,i)=>{const row=document.createElement('div');row.className='word';const left=document.createElement('span');left.textContent=w.fr+' — '+w.en;const del=document.createElement('button');del.className='btn danger';del.textContent='Remove';del.style.padding='6px 10px';del.style.fontSize='.85rem';del.onclick=()=>{words.splice(i,1);persist();renderList();pickWord()};row.append(left,del);el('wordList').append(row)})}
+el('practiceTab').onclick=()=>show('practice');el('addTab').onclick=()=>show('add');el('emptyAdd').onclick=()=>show('add');el('cancelAdd').onclick=()=>show('practice');
+el('answerForm').onsubmit=checkAnswer;el('next').onclick=pickWord;
+el('reveal').onclick=()=>{if(!current||answered)return;answered=true;attempts++;el('answer').disabled=true;el('next').disabled=false;el('feedback').textContent='Answer: '+current.fr;el('feedback').className='feedback';updateStats()};
+el('saveWords').onclick=()=>{const lines=el('wordInput').value.split(/\r?\n/);let added=0,skipped=0;for(const line of lines){if(!line.trim())continue;const parts=line.split('|');if(parts.length<2||!parts[0].trim()||!parts.slice(1).join('|').trim()){skipped++;continue}const fr=parts[0].trim(),en=parts.slice(1).join('|').trim();if(words.some(w=>norm(w.fr)===norm(fr))){skipped++;continue}words.push({fr,en});added++}persist();el('wordInput').value='';el('addFeedback').textContent=added+' word(s) added. '+(skipped?skipped+' line(s) skipped (invalid or already saved).':'');renderList();pickWord()};
+el('clearWords').onclick=()=>{if(confirm('Delete all saved words from this browser?')){words=[];persist();renderList();pickWord()}};
+el('export').onclick=()=>{const blob=new Blob([JSON.stringify(words,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-french-words.json';a.click();URL.revokeObjectURL(url)};
+el('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data))throw Error();let count=0;for(const w of data){if(w.fr&&w.en&&!words.some(x=>norm(x.fr)===norm(w.fr))){words.push({fr:String(w.fr),en:String(w.en)});count++}}persist();el('addFeedback').textContent=count+' word(s) imported.';renderList();pickWord()}catch{el('addFeedback').textContent='Could not read that backup file.'}e.target.value=''};
+updateStats();pickWord();
+</script>
+</body>
+</html>
