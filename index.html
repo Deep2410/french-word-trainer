@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#243b53">
-<title>French Word Trainer</title>
+<title>French Word Trainer 3.1</title>
 <style>
 :root{--ink:#172b4d;--muted:#62748a;--blue:#315b86;--pale:#edf3f8;--line:#d9e2ec;--green:#16794b;--red:#b42318}
 *{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -23,11 +23,50 @@ textarea{min-height:180px;resize:vertical}.help{background:var(--pale);padding:1
 .notice{font-size:.88rem;color:var(--muted);margin-top:18px}.auth{max-width:470px;margin:22px auto}.auth h2{margin-top:0}.auth input{margin:7px 0 12px}.auth .btn{width:100%;margin-top:8px}.account{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}.account .email{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}.status{font-size:.9rem;min-height:24px;margin:8px 0}.pill{background:#e8f5ee;color:#16794b;border-radius:999px;padding:4px 9px;font-size:.8rem;font-weight:700}
 @media(max-width:520px){main{padding:20px 13px 40px}.category-create{flex-direction:column}.history-row{grid-template-columns:1fr;gap:2px}.answer-row{flex-direction:column}.answer-row .btn{width:100%}.tabs .tab{flex:1;padding:10px 8px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:1.2rem}}
 body{background:#f1f6f6;--blue:#12675e;--ink:#143345;--pale:#e6f4f1}main{max-width:940px}.tabs,.word,.actions,#keys{display:flex;gap:7px;flex-wrap:wrap}.tab{flex:1;padding:10px}.panel{box-shadow:0 8px 35px #183d4a09}select,input,textarea{font:inherit;border:1px solid #bad0d0;border-radius:10px;padding:10px;max-width:100%;background:white;color:inherit}select{margin:5px 0}article,details{padding:14px 0;border-bottom:1px solid #dae6e6;overflow-wrap:anywhere}article input{margin:4px 0}summary{cursor:pointer;color:var(--blue);font-weight:bold}button{cursor:pointer}button:disabled{opacity:.55}#keys button,.mini{border:0;background:#e5f1f0;color:#105b54;border-radius:8px;padding:8px 11px;font:inherit;margin:3px}#keys{margin-top:10px;justify-content:center;gap:0}pre{white-space:pre-wrap}.strip{background:#e8f3f1;border-radius:12px;padding:14px;margin:10px 0}table{width:100%;text-align:left}td{padding:5px;border-bottom:1px solid #eee}#app{overflow-wrap:anywhere}label{display:block}#review input,#review select{width:100%}.hint{color:#526777}
+:root{color-scheme:light}
+body{background:#f4f5fa;color:#202744;--ink:#202744;--blue:#4342b9;--pale:#eeedff;font:15px/1.55 system-ui,sans-serif}
+main{max-width:1140px;padding:22px}
+header,.account,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{padding-bottom:20px}header strong{font-size:20px;letter-spacing:-.7px}header i{background:#4342b9;color:white;display:inline-block;text-align:center;width:38px;border-radius:12px;margin-right:7px;font:bold italic 29px/40px Georgia}
+header small,.eyebrow{font-weight:750;letter-spacing:2px;font-size:11px;color:#5655ac}
+.panel{border:1px solid #e1e4ef;border-radius:21px;padding:clamp(16px,3vw,36px);min-width:0;background:white}
+h2{letter-spacing:-.9px;font-size:clamp(24px,3vw,32px);margin:5px 0 18px;line-height:1.18}
+.tabs{margin:0;gap:6px}.tab{color:#545d78;background:transparent;border:0;padding:13px;font-size:15px}
+.tab.active,.btn{background:#4342b9;color:white}.mini,#keys button,.btn.secondary{background:#f0f0fc;color:#4141a1;border:none}
+.tab:hover,.mini:hover{background:#dee0ff;color:#202744}
+.account{font-size:13px;margin:0 0 16px}.account .btn{padding:7px 12px}.account .pill{background:#d8f6eb;color:#006f57}
+.filters,.metrics,.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.filters{margin:15px 0}.filters label,.pair label{font-size:13px;font-weight:650;color:#59617d;min-width:0}
+input,select,textarea,.category-select{width:100%;min-width:0;border:1px solid #d4d9e8;border-radius:10px;font:16px system-ui;padding:11px;margin:5px 0;background:white;color:#202744}
+input[type=checkbox]{width:auto}input:focus,select:focus,textarea:focus{outline:3px solid #d7d7ff;border-color:#5353cd}
+.pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.pair>b{border-bottom:1px solid #d9dcf0;padding:8px 0;color:#4948ae}.pair label{display:block}.pair input{font-weight:500}
+.strip,.tile{background:#f2f3fc;color:#292e58;border-radius:14px;padding:16px}
+.tile b{display:block;font-size:28px;letter-spacing:-1px}.tile:first-child,.banner{background:#242850;color:white}
+.banner{padding:17px 20px;border-radius:16px;margin:18px 0}.banner strong{font:italic 29px Georgia}.banner select{width:auto}.banner small{color:#cecfff}
+#wordList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}#wordList article{padding:17px;border:1px solid #e1e4ef;border-radius:14px}#wordList strong{font-size:17px}
+progress{width:100%;accent-color:#5555cc;height:13px}
+.goodfield{background:#e3fbef;border-color:#15976b}.badfield{background:#fff2ef;border-color:#cb5345}
+#editor{background:#f5f5fe;padding:15px;border-radius:12px}
+#choices button{font-size:14px}#exercise small{display:block}
+@media(min-width:850px){#app:not(.hidden){display:grid;grid-template-columns:180px minmax(0,1fr);gap:18px;align-items:start}.account{grid-column:1/-1;margin:0}.tabs{flex-direction:column;position:sticky;top:20px}.tab{text-align:left;flex:auto}#grammarTab{order:-2}#practiceTab{order:-1}#progressTab{order:2}}
+@media(max-width:849px){main{padding:12px}header small,.pill{display:none}.tabs{margin-bottom:13px}.tab{padding:9px 8px;flex:auto;font-size:14px}.pair{gap:8px}.metrics,.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label:last-child{grid-column:1/-1}.pair input{padding:9px 6px}.account{gap:4px}.email{max-width:60%;overflow-wrap:anywhere}}
+.tab.active:hover{background:#4342b9;color:white}
+#grammarPanel .banner{margin:10px 0;padding:10px 18px}
+#grammarPanel .filters{margin:8px 0}
+#grammarPanel h2{margin-bottom:8px}
+#exercise .pair{row-gap:4px}
+#exercise input{margin-bottom:0}
+#exercise details{padding:7px 0}
+#exercise .actions{margin-top:7px}
+#exercise .hint{margin:7px 0}
+#exercise p:empty{display:none}
+@media(min-width:850px){#grammarPanel{padding:23px 30px}.account{margin-top:-12px}header{padding-bottom:15px}#app:not(.hidden){row-gap:10px}}
 </style>
 </head>
 <body>
 <main>
-<header class="hero"><div class="eyebrow">V3 · Your personal vocabulary coach</div><h1>French Word Trainer 🇫🇷</h1><p class="sub">Build your word list, then practise one spelling at a time.</p></header>
+<header><strong><i>fr</i> French Word Trainer</strong><small>STUDY SPACE　/　3.1</small></header>
 
 <section class="panel auth" id="authPanel">
   <h2 id="authTitle">Sign in to your vocabulary</h2>
@@ -42,7 +81,12 @@ body{background:#f1f6f6;--blue:#12675e;--ink:#143345;--pale:#e6f4f1}main{max-wid
 
 <div id="app" class="hidden">
   <div class="account"><span class="pill">Cloud sync enabled</span><span class="email" id="accountEmail"></span><button class="btn secondary" id="signOut">Sign out</button></div>
-  <nav class="tabs" aria-label="App sections"><button class="tab active" id="practiceTab">Practice</button><button class="tab" id="addTab">Vocabulary</button><button class="tab" id="progressTab">Progress</button></nav><section class="panel hidden" id="progressPanel"></section>
+  <nav class="tabs" aria-label="App sections"><button class="tab active" id="practiceTab">Practice</button><button class="tab" id="addTab">Vocabulary</button><button class="tab" id="progressTab">Progress</button><button class="tab" id="grammarTab">Verb tables</button><button class="tab" id="tefTab">TEF writing</button></nav>
+<section class="panel hidden" id="grammarPanel">
+<div class="eyebrow">Grammar workshop</div><h2>Practise a full verb table</h2>
+<div class="filters"><label>Verb group<select id="family"></select></label><label>Infinitive<input id="verb" list="verbs" value="avoir" autocomplete="off"><datalist id="verbs"></datalist></label><label>Tense<select id="gt"></select></label></div>
+<div id="choices"></div><div id="exercise"></div></section>
+<section class="panel hidden" id="tefPanel"><div class="eyebrow">TEF preparation · original exercises</div><h2>Expression écrite</h2><select id="task"><option>Continue a news story</option><option>Defend your opinion</option></select><div id="brief" class="strip"></div><textarea id="draft" placeholder="Écrivez votre réponse ici…" style="min-height:280px"></textarea><p id="count"></p><details><summary>Review your writing</summary><div id="guide"></div></details></section><section class="panel hidden" id="progressPanel"></section>
   <section class="panel" id="practicePanel">
     <div class="stats"><div class="stat"><b id="total">0</b><span>Words in selected practice</span></div><div class="stat"><b id="correct">0</b><span>Correct attempts</span></div><div class="stat"><b id="incorrect">0</b><span>Incorrect attempts</span></div></div>
     <label for="practiceCategory"><b>Practice category</b></label>
@@ -63,7 +107,7 @@ body{background:#f1f6f6;--blue:#12675e;--ink:#143345;--pale:#e6f4f1}main{max-wid
     </div>
   </section>
   <section class="panel hidden" id="addPanel">
-    <h2>Add French vocabulary</h2>
+    <div class="eyebrow">Vocabulary</div><h2>My word bank</h2><details id="editor"><summary>＋ Add words or create a category</summary>
     <label for="wordCategory"><b>Save words in category</b></label>
     <select id="wordCategory" class="category-select"></select>
     <div class="category-create"><input id="newCategory" type="text" placeholder="Or create a new category name…" aria-label="New category name"><button class="btn secondary" id="createCategory" type="button">Create category</button></div>
@@ -71,7 +115,7 @@ body{background:#f1f6f6;--blue:#12675e;--ink:#143345;--pale:#e6f4f1}main{max-wid
     <p>Enter one French word per line. Articles are optional. Add your own translation with a vertical bar, e.g. maison | house, home.</p><textarea id="wordInput" placeholder="maison&#10;finissent&#10;école"></textarea>
     <div class="actions"><button class="btn" id="saveWords">Look up words</button><button class="btn secondary" id="cancelAdd">Back to practice</button></div>
     <p class="feedback" id="addFeedback" aria-live="polite"></p>
-    <div id="review"></div><input id="search" type="search" placeholder="Search French, English or category"><div class="wordlist"><h3>Your saved words <span class="hint" id="listCount"></span></h3><div id="wordList"></div></div>
+    <div id="review"></div></details><div class="filters"><label>Category<select id="filter"></select></label><label>Find a word<input id="search" type="search" placeholder="Search French, English or category"></label></div><div class="wordlist"><h3>Your saved words <span class="hint" id="listCount"></span></h3><div id="wordList"></div></div>
   </section>
 </div>
 <p class="notice">Your vocabulary and categories are stored in your private Firebase account and sync when you sign in on another device. Each practice round covers every word in the selected category; missed words stay until correct. Keep your login details private.</p>
@@ -881,7 +925,7 @@ async function startApp(u){
  if(!(await marker.get({source:'server'})).exists){
  const old=await get(root.collection('words'))
  if(old.length){
- if(!confirm('Copy '+old.length+' existing word and category records to V3? A JSON backup will download first. Originals stay untouched. Close older tabs before continuing.'))return auth.signOut()
+ if(!confirm('Copy '+old.length+' existing word and category records to the category database? A JSON backup will download first. Originals stay untouched. Close older tabs before continuing.'))return auth.signOut()
  download('before-v3.json',JSON.stringify(old))
  }
  const names=new Map([['uncategorized','Uncategorized']])
@@ -895,7 +939,7 @@ async function startApp(u){
  }
  b.set(marker,{ready:true});await b.commit()
  }
- await load();$('authPanel').classList.add('hidden');$('app').classList.remove('hidden');$('accountEmail').textContent=u.email;if(!resume())startPractice()
+ await load();$('authPanel').classList.add('hidden');$('app').classList.remove('hidden');$('accountEmail').textContent=u.email;populate();if(!resume()){startPractice();show('grammar')}
  }catch(e){setAuthStatus('Could not open V3. Check Firestore rules and reload. '+friendlyError(e),true)}
 }
 function options(){
@@ -908,9 +952,9 @@ function options(){
  }
  a.value=selectedCategory;if(categories.includes(prev))b.value=prev
 }
-function show(which){for(const x of ['practice','add','progress']){$(x+'Panel').classList.toggle('hidden',x!==which);$(x+'Tab').classList.toggle('active',x===which)}
- if(which==='progress')progress();if(which==='add')list()}
-for(const x of ['practice','add','progress'])$(x+'Tab').onclick=()=>show(x)
+function show(which){for(const x of ['practice','add','progress','grammar','tef']){$(x+'Panel').classList.toggle('hidden',x!==which);$(x+'Tab').classList.toggle('active',x===which)}
+ if(which==='progress')progress();if(which==='add')list();if(which==='grammar')populate()}
+for(const x of ['practice','add','progress','grammar','tef'])$(x+'Tab').onclick=()=>show(x)
 $('emptyAdd').onclick=()=>show('add');$('cancelAdd').onclick=()=>{reset();show('practice')}
 $('createCategory').onclick=async()=>{
  const n=$('newCategory').value.trim()
@@ -918,7 +962,7 @@ $('createCategory').onclick=async()=>{
  try{await cats.doc(cid(n)).set({name:n});await load();$('wordCategory').value=n;$('newCategory').value=''}catch(e){alert(e.message)}
 }
 function reset(){editing=null;rows=[];$('review').replaceChildren();$('wordInput').value='';$('addFeedback').textContent=''}
-function review(old=null){
+function review(old=null){$('editor').open=true;
  editing=old;rows=[];const p=$('review');p.replaceChildren()
  const lines=$('wordInput').value.split(/\n/).filter(x=>x.trim())
  if(!lines.length||lines.length>400||old&&lines.length!==1)return alert('Enter '+(old?'one word':'1–400 words')+'.')
@@ -963,12 +1007,15 @@ async function save(e){
 const score=w=>(w.ok||0)+(w.bad||0)?Math.round(100*(w.ok||0)/((w.ok||0)+(w.bad||0)))+'%':'—'
 function list(){
  const p=$('wordList');p.replaceChildren()
- const filtered=words.filter(w=>fold([w.fr,w.en,w.category].join(' ')).includes(fold($('search').value)))
+ const filter=$('filter'),prev=filter.value
+ filter.replaceChildren(new Option('All categories · '+words.length,''),...categories.map(c=>new Option(c+' · '+words.filter(w=>w.category===c).length,c)))
+ filter.value=categories.includes(prev)?prev:'';filter.onchange=list
+ const filtered=words.filter(w=>(!filter.value||filter.value===w.category)&&fold([w.fr,w.en,w.category].join(' ')).includes(fold($('search').value)))
  $('listCount').textContent=' · '+filtered.length
  for(const w of filtered){
  const r=node(p,'article');node(r,'strong',w.fr+' — '+w.en);node(r,'div',[w.category,types[w.kind],score(w), (w.bad||0)+' misses',w.more?'More Practice Words':''].filter(Boolean).join(' · '),'hint')
  grammar(r,{...w,fr:base(w.fr)})
- btn(r,'Listen',()=>{if(!window.speechSynthesis)return alert('Speech unavailable');const u=new SpeechSynthesisUtterance(w.fr);u.lang='fr-FR';speechSynthesis.speak(u)})
+ if(w.kind==='v'&&Object.hasOwn(V,base(w.fr)))btn(r,'Practice table',()=>openVerb(base(w.fr),w.aux))
  btn(r,'Edit',()=>{reset();$('wordInput').value=w.fr;$('wordCategory').value=w.category;review(w);$('wordInput').scrollIntoView()})
  btn(r,'Recycle',()=>recycle(w,true))
  }
@@ -981,11 +1028,8 @@ function progress(){
  const counts=new Map()
  for(const w of words){const k=base(w.fr),v=counts.get(k)||{ok:0,bad:0};v.ok+=w.ok||0;v.bad+=w.bad||0;counts.set(k,v)}
  const ok=words.reduce((s,w)=>s+(w.ok||0),0),bad=words.reduce((s,w)=>s+(w.bad||0),0)
- node(p,'h2','Your progress')
- node(p,'p',counts.size+' unique words · '+words.length+' entries · '+score({ok,bad})+' accuracy','strip')
- node(p,'p',ok+' correct · '+bad+' incorrect · '+words.filter(w=>w.more).length+' need practice · '+words.filter(w=>w.streak>=5).length+' mastered · '+words.filter(due).length+' due')
- node(p,'p','Three mistakes add a category entry to More Practice Words. Five correct answers in a row clear it. Smart revision puts difficult words first. Due dates advance by 1, 3, 7, 14 and 30 days.')
- btn(p,'CSV backup',()=>backup(false));btn(p,'Excel workbook',()=>backup(true))
+ dashboard(p,ok,bad,counts)
+  btn(p,'CSV backup',()=>backup(false));btn(p,'Excel workbook',()=>backup(true))
  node(p,'h3','Recycle bin')
  for(const w of all.filter(w=>w.deleted))btn(p,'Restore '+w.fr+' · '+w.category,()=>recycle(w,false))
  node(p,'h3','Word accuracy across categories')
@@ -1075,6 +1119,131 @@ $('signIn').onclick=async()=>{if(!configured){setAuthStatus('Firebase is not con
 $('createAccount').onclick=async()=>{if(!configured){setAuthStatus('Firebase is not configured yet. Follow the setup steps to add your Firebase project settings.',true);return}try{await auth.createUserWithEmailAndPassword($('email').value.trim(),$('password').value)}catch(e){setAuthStatus(friendlyError(e),true)}};
 $('resetPassword').onclick=async()=>{if(!configured){setAuthStatus('Firebase is not configured yet. Follow the setup steps to add your Firebase project settings.',true);return}try{await auth.sendPasswordResetEmail($('email').value.trim());setAuthStatus('Password reset email sent. Check your inbox.')}catch(e){setAuthStatus(friendlyError(e),true)}};
 $('signOut').onclick=()=>auth.signOut().then(()=>location.reload());
+for(const [k,endings] of Object.entries({"pla:cer": ["\u00e7ai", "\u00e7as", "\u00e7a", "\u00e7\u00e2mes", "\u00e7\u00e2tes", "c\u00e8rent"], "r\u00e9f\u00e9renci:er": ["ai", "as", "a", "\u00e2mes", "\u00e2tes", "\u00e8rent"], "d\u00e9p:ecer": ["e\u00e7ai", "e\u00e7as", "e\u00e7a", "e\u00e7\u00e2mes", "e\u00e7\u00e2tes", "ec\u00e8rent"], "man:ger": ["geai", "geas", "gea", "ge\u00e2mes", "ge\u00e2tes", "g\u00e8rent"], "pa:yer": ["yai", "yas", "ya", "y\u00e2mes", "y\u00e2tes", "y\u00e8rent"], "netto:yer": ["yai", "yas", "ya", "y\u00e2mes", "y\u00e2tes", "y\u00e8rent"], "grasse:yer": ["yai", "yas", "ya", "y\u00e2mes", "y\u00e2tes", "y\u00e8rent"], "app:eler": ["elai", "elas", "ela", "el\u00e2mes", "el\u00e2tes", "el\u00e8rent"], "p:eler": ["elai", "elas", "ela", "el\u00e2mes", "el\u00e2tes", "el\u00e8rent"], "harc:eler": ["elai", "elas", "ela", "el\u00e2mes", "el\u00e2tes", "el\u00e8rent"], "j:eter": ["etai", "etas", "eta", "et\u00e2mes", "et\u00e2tes", "et\u00e8rent"], "ach:eter": ["etai", "etas", "eta", "et\u00e2mes", "et\u00e2tes", "et\u00e8rent"], "h\u00e9b:\u00e9ter": ["\u00e9tai", "\u00e9tas", "\u00e9ta", "\u00e9t\u00e2mes", "\u00e9t\u00e2tes", "\u00e9t\u00e8rent"], "s:emer": ["emai", "emas", "ema", "em\u00e2mes", "em\u00e2tes", "em\u00e8rent"], "l:\u00e9guer": ["\u00e9guai", "\u00e9guas", "\u00e9gua", "\u00e9gu\u00e2mes", "\u00e9gu\u00e2tes", "\u00e9gu\u00e8rent"], "diss:\u00e9quer": ["\u00e9quai", "\u00e9quas", "\u00e9qua", "\u00e9qu\u00e2mes", "\u00e9qu\u00e2tes", "\u00e9qu\u00e8rent"], "r\u00e9v:\u00e9ler": ["\u00e9lai", "\u00e9las", "\u00e9la", "\u00e9l\u00e2mes", "\u00e9l\u00e2tes", "\u00e9l\u00e8rent"], "imp:\u00e9trer": ["\u00e9trai", "\u00e9tras", "\u00e9tra", "\u00e9tr\u00e2mes", "\u00e9tr\u00e2tes", "\u00e9tr\u00e8rent"], "r:\u00e9gler": ["\u00e9glai", "\u00e9glas", "\u00e9gla", "\u00e9gl\u00e2mes", "\u00e9gl\u00e2tes", "\u00e9gl\u00e8rent"], "r:\u00e9gner": ["\u00e9gnai", "\u00e9gnas", "\u00e9gna", "\u00e9gn\u00e2mes", "\u00e9gn\u00e2tes", "\u00e9gn\u00e8rent"], "c\u00e9l:\u00e9brer": ["\u00e9brai", "\u00e9bras", "\u00e9bra", "\u00e9br\u00e2mes", "\u00e9br\u00e2tes", "\u00e9br\u00e8rent"], "int:\u00e9grer": ["\u00e9grai", "\u00e9gras", "\u00e9gra", "\u00e9gr\u00e2mes", "\u00e9gr\u00e2tes", "\u00e9gr\u00e8rent"], "d\u00e9cr:\u00e9ter": ["\u00e9tai", "\u00e9tas", "\u00e9ta", "\u00e9t\u00e2mes", "\u00e9t\u00e2tes", "\u00e9t\u00e8rent"], "ali:\u00e9ner": ["\u00e9nai", "\u00e9nas", "\u00e9na", "\u00e9n\u00e2mes", "\u00e9n\u00e2tes", "\u00e9n\u00e8rent"], "m:ener": ["enai", "enas", "ena", "en\u00e2mes", "en\u00e2tes", "en\u00e8rent"], "l:ever": ["evai", "evas", "eva", "ev\u00e2mes", "ev\u00e2tes", "ev\u00e8rent"], "p:eser": ["esai", "esas", "esa", "es\u00e2mes", "es\u00e2tes", "es\u00e8rent"], "s:\u00e9cher": ["\u00e9chai", "\u00e9chas", "\u00e9cha", "\u00e9ch\u00e2mes", "\u00e9ch\u00e2tes", "\u00e9ch\u00e8rent"], "r\u00e9f:\u00e9rer": ["\u00e9rai", "\u00e9ras", "\u00e9ra", "\u00e9r\u00e2mes", "\u00e9r\u00e2tes", "\u00e9r\u00e8rent"], "s:evrer": ["evrai", "evras", "evra", "evr\u00e2mes", "evr\u00e2tes", "evr\u00e8rent"], "c:\u00e9der": ["\u00e9dai", "\u00e9das", "\u00e9da", "\u00e9d\u00e2mes", "\u00e9d\u00e2tes", "\u00e9d\u00e8rent"], "rec:\u00e9per": ["\u00e9pai", "\u00e9pas", "\u00e9pa", "\u00e9p\u00e2mes", "\u00e9p\u00e2tes", "\u00e9p\u00e8rent"], "rec:eper": ["epai", "epas", "epa", "ep\u00e2mes", "ep\u00e2tes", "ep\u00e8rent"], "l:\u00e9ser": ["\u00e9sai", "\u00e9sas", "\u00e9sa", "\u00e9s\u00e2mes", "\u00e9s\u00e2tes", "\u00e9s\u00e8rent"], "cr:\u00e9mer": ["\u00e9mai", "\u00e9mas", "\u00e9ma", "\u00e9m\u00e2mes", "\u00e9m\u00e2tes", "\u00e9m\u00e8rent"], "abr:\u00e9ger": ["\u00e9geai", "\u00e9geas", "\u00e9gea", "\u00e9ge\u00e2mes", "\u00e9ge\u00e2tes", "\u00e9g\u00e8rent"], "aim:er": ["ai", "as", "a", "\u00e2mes", "\u00e2tes", "\u00e8rent"], "enfi:\u00e9vrer": ["\u00e9vrai", "\u00e9vras", "\u00e9vra", "\u00e9vr\u00e2mes", "\u00e9vr\u00e2tes", "\u00e9vr\u00e8rent"], "ex:\u00e9crer": ["\u00e9crai", "\u00e9cras", "\u00e9cra", "\u00e9cr\u00e2mes", "\u00e9cr\u00e2tes", "\u00e9cr\u00e8rent"], "acqu:\u00e9rir": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "qu:\u00e9rir": [null, null, null, null, null, null], "ha:\u00efr": ["\u00efs", "\u00efs", "\u00eft", "\u00efmes", "\u00eftes", "\u00efrent"], "amu:\u00efr": ["\u00efs", "\u00efs", "\u00eft", "\u00efmes", "\u00eftes", "\u00efrent"], "fl:eurir": ["euris", "euris", "eurit", "eur\u00eemes", "eur\u00eetes", "eurirent"], "ouv:rir": ["ris", "ris", "rit", "r\u00eemes", "r\u00eetes", "rirent"], "dor:mir": ["mis", "mis", "mit", "m\u00eemes", "m\u00eetes", "mirent"], "men:tir": ["tis", "tis", "tit", "t\u00eemes", "t\u00eetes", "tirent"], "ser:vir": ["vis", "vis", "vit", "v\u00eemes", "v\u00eetes", "virent"], "bou:illir": ["illis", "illis", "illit", "ill\u00eemes", "ill\u00eetes", "illirent"], "assaill:ir": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "saill:ir": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "cueill:ir": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "t:enir": ["ins", "ins", "int", "\u00eenmes", "\u00eentes", "inrent"], "adv:enir": [null, null, "int", null, null, null], "fu:ir": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "m:ourir": ["ourus", "ourus", "ourut", "our\u00fbmes", "our\u00fbtes", "oururent"], "v\u00eat:ir": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "cour:ir": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "fin:ir": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "chauv:ir": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "maud:ire": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "fa:illir": ["illis", "illis", "illit", "ill\u00eemes", "ill\u00eetes", "illirent"], "g:\u00e9sir": [null, null, null, null, null, null], "d\u00e9:cevoir": ["\u00e7us", "\u00e7us", "\u00e7ut", "\u00e7\u00fbmes", "\u00e7\u00fbtes", "\u00e7urent"], "d:evoir": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "m:ouvoir": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "prom:ouvoir": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "s:avoir": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "v:ouloir": ["oulus", "oulus", "oulut", "oul\u00fbmes", "oul\u00fbtes", "oulurent"], "va:loir": ["lus", "lus", "lut", "l\u00fbmes", "l\u00fbtes", "lurent"], "pr\u00e9va:loir": ["lus", "lus", "lut", "l\u00fbmes", "l\u00fbtes", "lurent"], "p:ouvoir": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "v:oir": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "pr\u00e9v:oir": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "ass:eoir": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "ass:oir": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "surs:eoir": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "surs:oir": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "s:eoir": [null, null, null, null, null, null], "pl:euvoir": [null, null, "ut", null, null, null], "fa:lloir": [null, null, "llut", null, null, null], "d\u00e9ch:oir": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "pourv:oir": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "ch:oir": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "\u00e9ch:oir": [null, null, "ut", null, null, "urent"], "ten:dre": ["dis", "dis", "dit", "d\u00eemes", "d\u00eetes", "dirent"], "vain:cre": ["quis", "quis", "quit", "qu\u00eemes", "qu\u00eetes", "quirent"], "bat:tre": ["tis", "tis", "tit", "t\u00eemes", "t\u00eetes", "tirent"], "fou:tre": [null, null, null, null, null, null], "m:ettre": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "pr:endre": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "rom:pre": ["pis", "pis", "pit", "p\u00eemes", "p\u00eetes", "pirent"], "mou:dre": ["lus", "lus", "lut", "l\u00fbmes", "l\u00fbtes", "lurent"], "cou:dre": ["sis", "sis", "sit", "s\u00eemes", "s\u00eetes", "sirent"], "r\u00e9so:udre": ["lus", "lus", "lut", "l\u00fbmes", "l\u00fbtes", "lurent"], "abso:udre": [null, null, null, null, null, null], "disso:udre": [null, null, null, null, null, null], "crai:ndre": ["gnis", "gnis", "gnit", "gn\u00eemes", "gn\u00eetes", "gnirent"], "poi:ndre": ["gnis", "gnis", "gnit", "gn\u00eemes", "gn\u00eetes", "gnirent"], "sui:vre": ["vis", "vis", "vit", "v\u00eemes", "v\u00eetes", "virent"], "v:ivre": ["\u00e9cus", "\u00e9cus", "\u00e9cut", "\u00e9c\u00fbmes", "\u00e9c\u00fbtes", "\u00e9curent"], "rep:a\u00eetre": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "p:a\u00eetre": [null, null, null, null, null, null], "par:a\u00eetre": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "n:a\u00eetre": ["aquis", "aquis", "aquit", "aqu\u00eemes", "aqu\u00eetes", "aquirent"], "ren:a\u00eetre": ["aquis", "aquis", "aquit", "aqu\u00eemes", "aqu\u00eetes", "aquirent"], "cr:o\u00eetre": ["\u00fbs", "\u00fbs", "\u00fbt", "\u00fbmes", "\u00fbtes", "\u00fbrent"], "recr:o\u00eetre": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "accr:o\u00eetre": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "r:ire": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "circonc:ire": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "concl:ure": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "incl:ure": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "nui:re": ["sis", "sis", "sit", "s\u00eemes", "s\u00eetes", "sirent"], "lu:ire": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "condui:re": ["sis", "sis", "sit", "s\u00eemes", "s\u00eetes", "sirent"], "\u00e9cri:re": ["vis", "vis", "vit", "v\u00eemes", "v\u00eetes", "virent"], "cr:oire": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "suff:ire": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "d:ire": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "interd:ire": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "m\u00e9d:ire": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "pr\u00e9d:ire": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "l:ire": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "b:oire": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "t:aire": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "pl:aire": ["us", "us", "ut", "\u00fbmes", "\u00fbtes", "urent"], "f:aire": ["is", "is", "it", "\u00eemes", "\u00eetes", "irent"], "extra:ire": [null, null, null, null, null, null], "bra:ire": [null, null, null, null, null, null], "s:ourdre": [null, null, null, null, null, null], "cl:ore": [null, null, null, null, null, null], "\u00e9clo:re": [null, null, null, null, null, null], "forclo:re": [null, null, null, null, null, null], "fri:re": [null, null, null, null, null, null], "brui:re": [null, null, null, null, null, null], "oi:ndre": ["gnis", "gnis", "gnit", "gn\u00eemes", "gn\u00eetes", "gnirent"], "env:oyer": ["oyai", "oyas", "oya", "oy\u00e2mes", "oy\u00e2tes", "oy\u00e8rent"], ":avoir": ["eus", "eus", "eut", "e\u00fbmes", "e\u00fbtes", "eurent"], ":\u00eatre": ["fus", "fus", "fut", "f\u00fbmes", "f\u00fbtes", "furent"], ":aller": ["allai", "allas", "alla", "all\u00e2mes", "all\u00e2tes", "all\u00e8rent"], "app:aroir": [null, null, null, null, null, null], "cha:loir": [null, null, null, null, null, null], ":ravoir": [null, null, null, null, null, null], "est:er": [null, null, null, null, null, null], "f\u00e9r:ir": [null, null, null, null, null, null], "o:u\u00efr": ["u\u00efs", "u\u00efs", "u\u00eft", "u\u00efmes", "u\u00eftes", "u\u00efrent"], "occi:re": [null, null, null, null, null, null], "brumass:er": [null, null, "a", null, null, null]}))if(T[k])T[k][8]=endings;
+const groups={'Core verbs':['avoir','être','aller','faire'],'-ER':['parler','aimer','travailler','étudier','manger','commencer'],'-IR':['finir','choisir','grandir','réussir','partir','venir','accueillir'],'-RE':['vendre','attendre','répondre','prendre','apprendre','lire','écrire'],'My verbs':[]}
+const f=$('family'),verb=$('verb'),gt=$('gt')
+for(const g in groups)f.add(new Option(g,g))
+const times=[[0,'Present'],[8,'Past'],[1,'Past'],[9,'Past'],[11,'Past'],[10,'Future'],[2,'Future'],[12,'Future'],[3,'Conditional'],[4,'Subjunctive']]
+labels.push('Passé simple','Futur antérieur')
+for(const [i,title] of times)gt.add(new Option(title+' · '+labels[i],i))
+function populate(){
+ groups['My verbs']=[...new Set(words.filter(w=>w.kind==='v'&&Object.hasOwn(V,base(w.fr))).map(w=>base(w.fr)))]
+ const p=$('choices');p.replaceChildren()
+ for(const v of groups[f.value])btn(p,v,()=>openVerb(v))
+ if(!p.children.length)node(p,'p','Save a recognised verb in Vocabulary to see it here.')
+}
+verb.oninput=()=>{
+ const k=fold(verb.value)
+ $('verbs').replaceChildren(...Object.keys(V).filter(x=>fold(x).startsWith(k)).slice(0,25).map(x=>new Option(x,x)))
+}
+let auxiliary,gender=false,serial=0
+function openVerb(v,a){
+ verb.value=v;auxiliary=a||words.find(w=>base(w.fr)===v&&w.kind==='v')?.aux||aux(v);show('grammar');draw()
+}
+f.onchange=()=>{populate();if(groups[f.value].length)openVerb(groups[f.value][0])}
+verb.onchange=()=>openVerb(clean(verb.value))
+verb.onkeydown=e=>{if(e.key==='Enter')verb.blur()}
+gt.onchange=()=>draw()
+function draw(){
+ const turn=++serial,p=$('exercise'),v=clean(verb.value),i=+gt.value
+ p.replaceChildren()
+ if(!Object.hasOwn(V,v)){node(p,'p','Choose a recognised infinitive, including accents.');return}
+ const a=auxiliary||aux(v),compound=[8,9,12].includes(i)
+ const head=node(p,'div','','banner line')
+ const title=node(head,'div');node(title,'strong',v);node(title,'small',labels[i]+' · '+(lookup(v).find(o=>o.kind==='v')?.en||'French verb'))
+ if(compound){
+ const sel=field(head,'Auxiliary ',a,{avoir:'avoir',être:'être'})
+ sel.onchange=()=>{auxiliary=sel.value;draw()}
+ if(a==='être')btn(head,gender?'Feminine forms':'Masculine forms',()=>{gender=!gender;draw()})
+ }
+ const pp=simple(v,6)
+ let answers=compound?simple(a,i===8?0:i===9?1:2).map((x,j)=>{
+ const ending=pp[a==='avoir'?0:(j>=3?1:0)+(gender?2:0)]
+ return x&&ending?x+' '+ending:''
+ }):i===11?simple(v,8):forms(v,i,a)
+ if(!answers.some(Boolean)){node(p,'p','This table is unavailable. Choose another tense.');return}
+ node(p,'p','Type only the verb forms, including the auxiliary where needed. Accents count.','hint')
+ const grid=node(p,'div','','pair')
+ node(grid,'b','Singular');node(grid,'b','Plural')
+ const subjects=['je','tu',gender&&compound&&a==='être'?'elle':'il','nous','vous',gender&&compound&&a==='être'?'elles':'ils']
+ if((/^[aàâeéèêëiîïoôœuùû]/.test(answers[0])||/^habite/.test(answers[0]))&&v!=='hurler')subjects[0]="j’"
+ const boxes=[],notes=[]
+ let focus
+ for(const j of [0,3,1,4,2,5]){
+ const b=boxes[j]=field(grid,['1st','2nd','3rd'][j%3]+' · '+subjects[j],'')
+ b.spellcheck=false;b.autocomplete='off';b.disabled=!answers[j];b.placeholder=b.disabled?'—':'…';b.onfocus=()=>focus=b
+ notes[j]=node(b.parentNode,'small')
+ }
+ const keys=node(p,'div')
+ for(const ch of 'àâçéèêëîïôùûœ')btn(keys,ch,()=>{const b=focus||boxes[0];b.setRangeText(ch,b.selectionStart,b.selectionEnd,'end');b.focus()})
+ const actions=node(p,'div','','actions'),status=node(p,'p');status.setAttribute('aria-live','polite')
+ const valid=answers.map((x,j)=>j).filter(j=>answers[j])
+ let assisted=false
+ const check=node(actions,'button','Check table','btn')
+ check.onclick=async()=>{
+ const empty=valid.find(j=>!boxes[j].value.trim())
+ if(empty!==undefined){status.textContent='Complete the highlighted person first.';boxes[empty].focus();return}
+ const entries=valid.map(j=>({subject:subjects[j],answer:boxes[j].value.trim(),expected:answers[j],correct:clean(boxes[j].value)===clean(answers[j])}))
+ const hits=entries.filter(x=>x.correct).length
+ valid.forEach((j,k)=>{boxes[j].className=entries[k].correct?'goodfield':'badfield';notes[j].textContent=entries[k].correct?'✓ Correct':'Try again';boxes[j].disabled=true})
+ status.textContent=hits+' / '+valid.length+' correct'+(assisted?' · Guided practice, excluded from scores.':' · Saving…')
+ check.disabled=true
+ if(!assisted){
+ try{await attempts.add({mode:'Verb table',fr:v,tense:labels[i],time:new Date().toISOString(),hits,total:valid.length,answer:JSON.stringify(entries),correct:hits===valid.length})
+ status.textContent=hits+' / '+valid.length+' correct · Saved to Progress'}
+ catch(e){status.textContent='Could not save. '+e.message;check.disabled=false}
+ }
+ valid.forEach(j=>boxes[j].disabled=boxes[j].className==='goodfield')
+ if(hits!==valid.length&&check.disabled){assisted=true;check.disabled=false;check.textContent='Check corrections'}
+ }
+ const ref=node(p,'details');node(ref,'summary','Show suggested table · guided practice')
+ ref.ontoggle=()=>{if(ref.open&&!check.disabled){assisted=true;status.textContent='Guided practice · start a fresh table to score again.'}}
+ const model=node(ref,'div','','pair');node(model,'b','Singular');node(model,'b','Plural')
+ for(const j of [0,3,1,4,2,5])node(model,'div',answers[j]?subjects[j]+(subjects[j].endsWith('’')?'':' ')+answers[j]:'—','strip')
+ btn(actions,'Start over',draw);btn(actions,'Next tense →',()=>{gt.selectedIndex=(gt.selectedIndex+1)%times.length;draw()})
+}
+draw()
+async function dashboard(p,ok,bad,counts){
+ node(p,'div','Learning report','eyebrow');node(p,'h2','Your progress')
+ const tiles=node(p,'div','','metrics')
+ function tile(value,label){const t=node(tiles,'div','','tile');node(t,'b',value);node(t,'span',label);return t}
+ tile(score({ok,bad}),'Vocabulary accuracy');tile(counts.size,'Unique words');tile(words.filter(due).length,'Due for review');tile(words.filter(w=>w.streak>=5).length,'Mastered entries')
+ const line=node(p,'div','','strip line')
+ node(line,'span',ok+' correct · '+bad+' mistakes · '+words.filter(w=>w.more).length+' need practice')
+ btn(line,'Review difficult words',()=>{selectedCategory=$('practiceCategory').value='__more__';$('mode').selectedIndex=0;$('order').selectedIndex=1;startPractice();show('practice')})
+ function bar(host,label,right,n,d){
+ const l=node(host,'div','','line');node(l,'strong',label);node(l,'span',right,'hint');const b=node(host,'progress');b.max=d||1;b.value=n
+ }
+ const grammar=node(p,'div');node(grammar,'h3','Verb tables · latest 100 rounds')
+ const result=node(grammar,'div','Loading…')
+ node(p,'h3','Accuracy by category')
+ for(const c of categories){
+ const pool=words.filter(w=>w.category===c),h=pool.reduce((n,w)=>n+(w.ok||0),0),m=pool.reduce((n,w)=>n+(w.bad||0),0)
+ bar(p,c,pool.length+' words · '+score({ok:h,bad:m}),h,h+m)
+ }
+ node(p,'h3','Backups')
+ try{
+ const logs=await get(attempts.orderBy('time','desc').limit(500)),tables=logs.filter(x=>x.mode==='Verb table').slice(0,100)
+ result.replaceChildren()
+ node(result,'small','Based on the latest 500 activities. Guided tables are excluded.')
+ if(!tables.length)btn(result,'Practise your first table',()=>show('grammar'))
+ const stats=new Map()
+ for(const t of tables){const x=stats.get(t.tense)||[0,0];x[0]+=t.hits;x[1]+=t.total;stats.set(t.tense,x)}
+ for(const [key,[h,n]] of [...stats].sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]))bar(result,key,h+' / '+n+' · '+Math.round(100*h/n)+'%',h,n)
+ for(const t of tables.slice(0,4))btn(result,t.fr+' · '+t.tense+' · '+t.hits+'/'+t.total,()=>{gt.value=labels.indexOf(t.tense);openVerb(t.fr)})
+ }catch(e){result.textContent='Table history unavailable. '+e.message}
+}
+function writing(){
+ const n=$('task').selectedIndex,key='draft31-'+user.uid+'-'+n,d=$('draft')
+ $('brief').textContent=n?'« Les transports en commun devraient être gratuits dans toutes les villes. » Écrivez au journal pour donner votre avis et défendre votre position avec trois arguments.':'Hier soir, à Toronto, une employée a trouvé une enveloppe mystérieuse en fermant son magasin. Quelques minutes plus tard, le téléphone a sonné… Racontez la suite.'
+ $('guide').textContent=n?'State your position, give an example for each argument and conclude. Try tout d’abord, de plus, cependant and enfin.':'Use the imparfait for the setting, passé composé for events and plus-que-parfait for earlier actions. Check agreement and punctuation.'
+ d.value=localStorage.getItem(key)||''
+ d.oninput=()=>{const count=d.value.trim().split(/\s+/).filter(Boolean).length;$('count').textContent=count+' words · Practice goal '+(n?200:80)+' · Draft stored on this device';localStorage.setItem(key,d.value)}
+ d.oninput()
+}
+$('task').onchange=writing
+$('tefTab').onclick=()=>{show('tef');writing()}
+
 if(!configured){setAuthStatus('Setup required: add your Firebase web app configuration in this file, then publish it to GitHub.',true)}
 else{
   try{
