@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#243b53">
-<title>French Word Trainer 3.2</title>
+<title>French Word Trainer 4.0</title>
 <style>
 :root{--ink:#172b4d;--muted:#62748a;--blue:#315b86;--pale:#edf3f8;--line:#d9e2ec;--green:#16794b;--red:#b42318}
 *{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -63,11 +63,20 @@ progress{width:100%;accent-color:#5555cc;height:13px}
 #exercise p:empty{display:none}
 @media(min-width:850px){#grammarPanel{padding:23px 30px}.account{margin-top:-12px}header{padding-bottom:15px}#app:not(.hidden){row-gap:10px}}
  .lesson{padding:14px 18px;background:#f0f6ff;border-left:4px solid #5555c7;border-radius:10px;margin:14px 0}.lesson b{display:block;margin-top:7px}.translation{display:block;color:#344ea3;font-size:14px;font-weight:500}.choice{display:block;text-align:left;width:100%;margin:8px 0;padding:14px}.choice:hover{background:#dcdfff}#lessonCard progress{margin:22px 0 8px}#lessonCard h3{font-size:22px}#lessonCard small{display:block;margin-top:8px}#learnTab{order:-1}#gt{width:100%}#exercise .pair label{overflow-wrap:anywhere}
+#courseTab{order:-5}#coursePanel{--blue:#126656;--ink:#183936;color:var(--ink);padding:clamp(12px,2vw,25px)}
+#coursePanel .mini{background:#eef4f1;color:#175a50;margin:2px;white-space:normal;max-width:100%}#coursePanel .btn,#courseTab.active{background:#13584e;color:white}
+.dhead{background:linear-gradient(112deg,#103d41,#166655);border-radius:20px;color:white;display:flex;align-items:center;justify-content:space-between;padding:clamp(16px,3vw,32px);gap:12px}
+.dhead h2,#coursePanel h2{font:normal clamp(25px,3vw,39px)/1.1 Georgia;letter-spacing:-.5px;margin:8px 0}.dhead small,#coursePanel .eyebrow{letter-spacing:2px;font-size:11px;color:#bcebdc}.dring{display:grid;place-items:center;flex:none;width:100px;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,#14564d 85%,transparent 86%),conic-gradient(#ffd395 var(--d),#ffffff36 0);font-weight:bold;font-size:23px}
+.dmetrics,.dpath{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0}.dmetrics div{border:1px solid #e0e9e4;padding:12px;border-radius:14px}.dmetrics b{display:block;font-size:23px}.dpath button{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;text-align:left;font-size:14px;padding:10px}.dpath small,.dmetrics small{font-size:12px}.dpath progress{height:9px;accent-color:#e6a65e;margin-top:8px}
+.dnav,.dchips{display:flex;flex-wrap:wrap;gap:3px;margin:12px 0}.dnav button{font-size:14px;padding:9px 11px}.dchips small{display:block}
+#coursePanel .eyebrow{color:#307469;margin:20px 0 6px}#coursePanel article{padding:16px 0;display:flow-root}.dfrench{font:normal 21px/1.5 Georgia}.dfull{overflow:auto;max-height:78vh}.dfull img{width:100%;max-width:none}#coursePanel .translation{font-size:16px;color:#386a60;margin:6px 0}#coursePanel .lesson{background:#f1f6f4;border-color:#2c7669}#questionD{border:1px solid #dcebe6;border-radius:16px;padding:16px}#questionD h3{font-size:21px;margin:10px 0 20px}#coursePanel .muted{color:#55706b;font-size:14px}
+@media(max-width:680px){.dpath,.dmetrics{grid-template-columns:1fr 1fr;gap:4px}.dmetrics div{padding:6px 10px}.dmetrics b{font-size:18px}.dring{width:70px;font-size:17px}.dnav button{padding:8px}.dhead h2{font-size:23px}#coursePanel .dpath button{padding:8px}}
+input,textarea,select{font:16px/1.5 Arial,sans-serif}
 </style>
 </head>
 <body>
 <main>
-<header><strong><i>fr</i> French Word Trainer</strong><small>STUDY SPACE　/　3.2</small></header>
+<header><strong><i>fr</i> French Word Trainer</strong><small>STUDY SPACE　/　4.0</small></header>
 
 <section class="panel auth" id="authPanel">
   <h2 id="authTitle">Sign in to your vocabulary</h2>
@@ -82,7 +91,7 @@ progress{width:100%;accent-color:#5555cc;height:13px}
 
 <div id="app" class="hidden">
   <div class="account"><span class="pill">Cloud sync enabled</span><span class="email" id="accountEmail"></span><button class="btn secondary" id="signOut">Sign out</button></div>
-  <nav class="tabs" aria-label="App sections"><button class="tab active" id="practiceTab">Practice</button><button class="tab" id="addTab">Vocabulary</button><button class="tab" id="progressTab">Progress</button><button class="tab" id="grammarTab">Verb tables</button><button class="tab" id="tefTab">TEF writing</button><button class="tab" id="learnTab">Exercises</button></nav><section class="panel hidden" id="learnPanel"></section>
+  <nav class="tabs" aria-label="App sections"><button class="tab active" id="practiceTab">Practice</button><button class="tab" id="addTab">Vocabulary</button><button class="tab" id="progressTab">Progress</button><button class="tab" id="grammarTab">Verb tables</button><button class="tab" id="tefTab">TEF writing</button><button class="tab" id="learnTab">Exercises</button><button class="tab" id="courseTab">Course book</button></nav><section class="panel hidden" id="coursePanel">Opening course…</section><section class="panel hidden" id="learnPanel"></section>
 <section class="panel hidden" id="grammarPanel">
 <div class="eyebrow">Grammar workshop</div><h2>Practise a full verb table</h2>
 <div class="filters"><label>Verb group<select id="family"></select></label><label>Infinitive<input id="verb" list="verbs" value="avoir" autocomplete="off"><datalist id="verbs"></datalist></label><label>Tense<select id="gt"></select></label></div>
@@ -940,7 +949,7 @@ async function startApp(u){
  }
  b.set(marker,{ready:true});await b.commit()
  }
- await load();$('authPanel').classList.add('hidden');$('app').classList.remove('hidden');$('accountEmail').textContent=u.email;populate();if(!resume()){startPractice();show('grammar')}
+ await load();$('authPanel').classList.add('hidden');$('app').classList.remove('hidden');$('accountEmail').textContent=u.email;populate();window.courseInit();if(!resume()){startPractice();show('course')}
  }catch(e){setAuthStatus('Could not open V3. Check Firestore rules and reload. '+friendlyError(e),true)}
 }
 function options(){
@@ -953,9 +962,9 @@ function options(){
  }
  a.value=selectedCategory;if(categories.includes(prev))b.value=prev
 }
-function show(which){for(const x of ['practice','add','progress','grammar','tef','learn']){$(x+'Panel').classList.toggle('hidden',x!==which);$(x+'Tab').classList.toggle('active',x===which)}
+function show(which){for(const x of ['practice','add','progress','grammar','tef','learn','course']){$(x+'Panel').classList.toggle('hidden',x!==which);$(x+'Tab').classList.toggle('active',x===which)}
  if(which==='progress')progress();if(which==='add')list();if(which==='grammar')populate()}
-for(const x of ['practice','add','progress','grammar','tef','learn'])$(x+'Tab').onclick=()=>show(x)
+for(const x of ['practice','add','progress','grammar','tef','learn','course'])$(x+'Tab').onclick=()=>show(x)
 $('emptyAdd').onclick=()=>show('add');$('cancelAdd').onclick=()=>{reset();show('practice')}
 $('createCategory').onclick=async()=>{
  const n=$('newCategory').value.trim()
@@ -1416,7 +1425,7 @@ async function dashboard(p,ok,bad,counts){
  const pool=words.filter(w=>w.category===c),h=pool.reduce((n,w)=>n+(w.ok||0),0),m=pool.reduce((n,w)=>n+(w.bad||0),0)
  bar(p,c,pool.length+' words · '+score({ok:h,bad:m}),h,h+m)
  }
- node(p,'h3','Backups')
+ window.courseReport(p);node(p,'h3','Backups')
  try{
  const logs=await get(attempts.orderBy('time','desc').limit(500)),tables=logs.filter(x=>x.mode==='Verb table').slice(0,100)
  const report=node(document.createElement('div'),'div')
@@ -1446,6 +1455,233 @@ function writing(){
 }
 $('task').onchange=writing
 $('tefTab').onclick=()=>{show('tef');writing()}
+
+;(()=>{
+const host=$('coursePanel'),el=node,buttons=(p,s,fn,active=false)=>{const b=btn(p,s,fn);if(active)b.className='btn';return b}
+let L,idx=0,tab='Read',mode='Bilingual',state={},ref,local,ptr=0,items=[],msg='Connecting…',started=false
+const pages=['Read','Original','Language','Book tasks','Practice','Test','Review','Notes']
+const round=x=>Math.round(x*100)+'%',fraction=(a,b)=>b?round(a/b):'—',key=(t,j,n=idx)=>'l'+n+t+j
+const storeBook=(op,value)=>new Promise((yes,no)=>{
+ const r=indexedDB.open('french-course',1);r.onupgradeneeded=()=>r.result.createObjectStore('packs')
+ r.onerror=()=>no(r.error);r.onsuccess=()=>{const db=r.result,t=db.transaction('packs',op==='get'?'readonly':'readwrite'),s=t.objectStore('packs'),q=op==='put'?s.put(value,user.uid):s[op](user.uid);t.oncomplete=()=>{yes(q.result);db.close()};t.onabort=()=>no(t.error)}
+})
+function status(s){msg=s;const m=$('syncD');if(m)m.textContent=s}
+let pending={},saving=false,delay
+function flush(){
+ if(saving||!Object.keys(pending).length)return
+ const patch={...pending};saving=true;status('Saving…')
+ ref.set({dossier0:patch},{merge:true}).then(()=>{
+ for(const k in patch)if(pending[k]===patch[k])delete pending[k]
+ localStorage.setItem(local,JSON.stringify(pending));saving=false;status('Progress synced');flush()
+ }).catch(()=>{saving=false;status('Saved locally · retry sync')})
+}
+window.addEventListener('online',flush)
+function save(k,v){state[k]=v;pending[k]=v;try{localStorage.setItem(local,JSON.stringify(pending))}catch{}clearTimeout(delay);if(k.startsWith('note')){status('Saving note…');delay=setTimeout(flush,650)}else flush()}
+window.courseInit=async()=>{
+ if(started)return;started=true;ref=root.collection('settings').doc('v3');local='d0pending:'+user.uid
+ try{pending=JSON.parse(localStorage.getItem(local)||'{}');state={...(await ref.get()).data()?.dossier0,...pending};msg='Progress loaded';flush()}catch{msg='Progress unavailable. Refresh before studying.';started=false;host.textContent=msg;return}
+ try{L=await storeBook('get')}catch{}
+ idx=state.position?.idx||0;tab=state.position?.tab||'Read';ptr=state.position?.ptr||0
+ paint()
+}
+$('courseTab').onclick=()=>{show('course');window.courseInit()}
+function importBox(p){
+ el(p,'h3','Load your private lesson pack')
+ el(p,'p','Choose Dossier-0.json once on each device. Pages stay in this browser. Scores, saved places and your notes sync to your account. Keep a copy of the file.','muted')
+ const file=el(p,'input');file.type='file';file.accept='.json,application/json'
+ file.onchange=async()=>{
+ try{
+ const pack=JSON.parse(await file.files[0].text())
+ if(pack.version!=='D0-1'||pack.lessons?.length!==4||pack.lessons.some(l=>!l.tasks?.length||!l.read?.length||!l.pages||l.words?.length<20))throw Error()
+ L=pack.lessons
+ try{await storeBook('put',L)}catch{alert('Browser storage unavailable. Reopen the pack next visit.')}
+ paint()
+ }catch{alert('Select the original Dossier-0.json file.')}}
+}
+function records(n){
+ const a=Object.entries(state).filter(([k,v])=>k.startsWith('l'+n)&&v?.tries)
+ return a
+}
+function missed(n){return records(n).filter(([k,v])=>!v.ok||(!v.first&&!v.reviewed))}
+function summary(n){
+ const a=records(n),scored=a.filter(([,v])=>!v.self)
+ return {done:a.filter(([,v])=>v.ok).length+Number(!!state['read'+n]),max:L[n].tasks.length+91,scored,hits:scored.filter(([,v])=>v.first).length}
+}
+function go(t,j=idx,pos=0){idx=j;tab=t;ptr=pos;save('position',{idx,tab,ptr});paint();$('pathD')?.scrollIntoView({block:'start'})}
+function renderStats(p){
+ const a=L.map((_,n)=>summary(n)),sum=k=>a.reduce((x,y)=>x+y[k],0),sc=a.flatMap(x=>x.scored)
+ const head=el(p,'div','','dhead'),left=el(head,'div');el(left,'small','A1   /   DOSSIER 0');el(left,'h2','Nous découvrons le français');el(left,'div','Discover French · '+sum('done')+' of '+sum('max')+' steps')
+ const ring=el(head,'div',round(sum('done')/sum('max')),'dring');ring.style.setProperty('--d',ring.textContent)
+ const stats=el(p,'div','','dmetrics')
+ const tests=sc.filter(([k])=>k.includes('test'))
+ for(const [v,k] of [[fraction(sum('hits'),sc.length),'First try'],[L.reduce((x,_,n)=>x+missed(n).length,0),'Revisit'],[fraction(tests.filter(([,x])=>x.first).length,tests.length),'Test accuracy'],[sc.filter(([,x])=>x.correct>=2&&x.ok).length,'Twice correct']]){
+ const box=el(stats,'div');el(box,'b',v);el(box,'small',k)}
+ const path=el(p,'div','','dpath');path.id='pathD'
+ L.forEach((l,n)=>{const b=buttons(path,'',()=>go('Read',n),n===idx);el(b,'small','0'+(n+1)+' · '+a[n].done+'/'+a[n].max);el(b,'strong',l.title);let bar=el(b,'progress');bar.max=a[n].max;bar.value=a[n].done})
+ const line=el(p,'div','','line');el(line,'span',L[idx].goal,'muted');const sy=buttons(line,msg,flush);sy.id='syncD'
+}
+function paint(){
+ host.replaceChildren()
+ if(!L){el(host,'div','COURSE BOOK  /  A1','eyebrow');el(host,'h2','Start Dossier 0');importBox(host);return}
+ const l=L[idx];renderStats(host)
+ const nav=el(host,'div','','dnav');pages.forEach(x=>buttons(nav,x,()=>go(x),tab===x))
+ const p=el(host,'div');p.id='studyD'
+ if(tab==='Original'){
+ const chooser=el(p,'div','','line'),img=el(p,'img'),frame=el(p,'div','','dfull');frame.append(img)
+ for(const page of [10+idx*2,11+idx*2,162])buttons(chooser,'p. '+page,()=>pageView(page))
+ buttons(chooser,'Zoom + / −',()=>img.style.width=img.style.width==='180%'?'100%':'180%')
+ function pageView(page){img.src='data:image/jpeg;base64,'+(page===162?L[0]:l).pages[page];img.alt='Printed page '+page;frame.scrollTop=frame.scrollLeft=0}
+ pageView(10+2*idx)
+ }else if(tab==='Read'){
+ el(p,'h2',l.en);const row=el(p,'div','','dnav')
+ for(const m of ['French','Bilingual','Word by word'])buttons(row,m,()=>{mode=m;paint();$('studyD').scrollIntoView()},m===mode)
+ el(p,'p','Study edition · Repeated lines are grouped. Tables and word lists are under Language. See Original for exact layouts.','muted')
+ let page
+ l.read.forEach(([num,fr,en,g],j)=>{
+ if(page!==num){page=num;el(p,'div','BOOK PAGE '+page,'eyebrow')}
+ const a=el(p,'article');a.id='passage'+j
+ const id=key('mark',j)
+ const b=buttons(a,state[id]?'★':'☆',()=>{save(id,!state[id]);b.textContent=state[id]?'★':'☆'});b.style.float='right';b.title='Bookmark this passage'
+ if(mode==='Word by word'){
+ const chips=el(a,'div','','dchips')
+ fr.replace(/ ([?!:])/g,'$1').split(' ').forEach((w,k)=>{const token=buttons(chips,'',()=>addWords([[w.replace(/[,:.!?«»…]/g,''),g[k]]]));el(token,'b',w);el(token,'small',g[k])})
+ }else el(a,'strong',fr,'dfrench')
+ if(mode!=='French')el(a,'div',en,'translation')
+ })
+ buttons(p,state['read'+idx]?'Continue to language':'Mark reading complete →',()=>{save('read'+idx,true);go('Language')},true)
+ }else if(tab==='Language'){
+ el(p,'h2','Grammar & vocabulary');el(p,'div',l.grammar,'lesson')
+ if(!idx)el(p,'p','s’appeler · je m’appelle / nous nous appelons · tu t’appelles / vous vous appelez · il s’appelle / ils s’appellent')
+ if(idx===1)el(p,'p','[a] A H K　 [e] B C D G P T V W　 [ɛ] F L M N R S Z　 [i] I J X Y　 [y] Q U　 [o] O　 [ə] E')
+ if(idx===2){const d=el(p,'details');el(d,'summary','Number chart · 0–69');const grid=el(d,'div','','dchips');l.numbers.forEach((v,n)=>el(grid,'span',n+' · '+v,'strip'))}
+ el(p,'h3','Open a verb table');l.verbs.forEach(v=>buttons(p,v,()=>openVerb(v)))
+ el(p,'h3',l.words.length+' words & expressions');buttons(p,'Review all for import',()=>addWords(l.words),true)
+ l.words.forEach(([fr,en])=>{const r=el(p,'article','','line');el(r,'strong',fr);el(r,'span',en);buttons(r,'+ Vocabulary',()=>addWords([[fr,en]]))})
+ }else if(tab==='Notes'){
+ el(p,'h3','Personal notes');const a=el(p,'textarea');a.maxLength=3000;a.value=state['note'+idx]||'';a.placeholder='Write a reminder or your own examples…';a.oninput=()=>save('note'+idx,a.value)
+ el(p,'h3','Bookmarks');let count=0
+ l.read.forEach((r,j)=>{if(state[key('mark',j)]){count++;buttons(p,r[1],()=>{go('Read');$('passage'+j).scrollIntoView()})}})
+ if(!count)el(p,'p','Select a star beside a passage to save it here.')
+ const d=el(p,'details');el(d,'summary','Manage local book');importBox(d);buttons(d,'Remove local pack',async()=>{if(confirm('Remove these pages from this browser? Scores stay in your account.')){await storeBook('delete');L=null;paint()}})
+ }else exercise(p,l)
+ const d=el(host,'details');el(d,'summary','How progress works')
+ el(d,'p','Each lesson counts one reading confirmation, its textbook tasks, 80 generated drills and 10 test items. Correcting an item earns completion once. First attempts never change. Self-reviewed writing counts only for completion. Review a corrected miss again to clear it. Listening is deferred. Scores cover this dossier only.')
+}
+function addWords(pairs){
+ if($('wordInput').value.trim()&&!confirm('Replace the current vocabulary draft?'))return
+ show('add');$('wordInput').value=pairs.map(([f,e])=>f+' | '+e).join('\n');review();$('editor').scrollIntoView()
+}
+function tasks(l){
+ const core=l.words.slice(0,20)
+ const q=l.tasks.map(([n,p,a,h],j)=>({id:key('book',j),title:'Book · '+n,p,a,h}))
+ for(let m=0;m<4;m++)core.forEach(([fr,en],j)=>{
+ const rev=m%2===1,choice=m<2
+ const a=rev?fr:en
+ q.push({id:key('drill',20*m+j),title:['Meaning','French equivalent','Recall in English','French spelling'][m],p:rev?en:fr,a,h:fr+' = '+en,opts:choice?[a,...[3,8,14].map(k=>core[(j+k)%20][rev?0:1])]:null})
+ })
+ const lines=l.read.filter(r=>r[0]!==162&&r[1].split(' ').length>=4&&r[1].split(' ').length<=19)
+ for(let j=0;j<20;j++){
+ const [,fr,en,g]=lines[j%lines.length],parts=fr.replace(/ ([?!:])/g,'$1').split(' ')
+ const blank=parts.findIndex(x=>x.length>=4)
+ if(j<10&&blank>=0){
+ const answer=parts[blank].replace(/[,.:!?]+$/,'')
+ q[l.tasks.length+40+j]={id:key('drill',40+j),title:'Fill the gap',p:parts.map((x,k)=>k===blank?'___':x).join(' ')+' · '+en,a:answer,h:fr+' · '+g[blank]}
+ }else{
+ q[l.tasks.length+40+j]={id:key('drill',40+j),title:'Build the sentence',p:en,a:parts.join(' '),h:'Follow the model on the reading page.',build:parts}
+ }
+ }
+ const test=l.tasks.filter(t=>t[2])
+ for(let j=0;j<10;j++){
+ const z=j%2?{...q[20*3+l.tasks.length+((j*7)%20)]}:q[l.tasks.indexOf(test[Math.floor(j*test.length/10)])]
+ q.push({...z,id:key('test',j),title:'Lesson check · '+(j+1)})
+ }
+ return q
+}
+function exercise(p,l){
+ const all=tasks(l),review=tab==='Review'
+ const ids=missed(idx).map(([k])=>k)
+ items=all.filter(t=>review?ids.includes(t.id):t.id.includes(({'Book tasks':'book',Practice:'drill',Test:'test'})[tab]))
+ if(review){
+ el(p,'h3','Review · '+l.title)
+ el(p,'p','First-attempt misses stay here until you get an additional review right.','muted')
+ }
+ if(tab==='Book tasks')el(p,'div',['2 · Use the printed dialogues in place of listening.','1, 3a, 6 and 7 · Listening deferred. Use the written letter names for 2.','2, 3, 4c and 5 · Audio deferred. Use the ranking and chart for written work.','2 and 4 · Song and audio checks deferred. Use the calendar for written work.'][idx]+' Group activities have solo alternatives.','lesson')
+ if(!items.length){el(p,'p','No missed questions in this lesson yet.');buttons(p,'Practise vocabulary',()=>go('Practice'));return}
+ if(tab==='Practice'){
+ const shortcuts=el(p,'div','','dnav')
+ for(const [title,index] of [['Meanings',0],['French',20],['Fill gaps',40],['Build sentences',50],['Spelling',60]])buttons(shortcuts,title,()=>ask(index))
+ }
+ const done=items.filter(t=>state[t.id]?.ok).length
+ const top=el(p,'div','','line');el(top,'b',review?items.length+' to revisit':done+' / '+items.length+' completed')
+ const jump=el(p,'select');jump.setAttribute('aria-label','Choose question')
+ const box=el(p,'div');box.id='questionD'
+ function refresh(){
+ jump.replaceChildren(...items.map((x,j)=>new Option((state[x.id]?.ok?'✓ ':'')+(j+1)+' · '+x.title,j)));jump.selectedIndex=ptr
+ }
+ function ask(j){
+ ptr=j;save('position',{idx,tab,ptr});refresh();box.replaceChildren()
+ const t=items[j],old=state[t.id],free=!t.a
+ el(box,'div',t.title,'eyebrow');el(box,'h3',t.p)
+ const area=el(box,'div'),feedback=el(box,'div');feedback.role='status'
+ const buttonsArea=el(box,'div','','actions')
+ let input
+ function record(ok){
+ const prev=state[t.id],r={first:prev?prev.first:ok,tries:(prev?.tries||0)+1,correct:(prev?.correct||0)+Number(ok),self:free,ok:ok||!!prev?.ok,reviewed:!!(ok&&review&&prev?.ok),time:Date.now()}
+ if(prev?.reviewed&&ok)r.reviewed=true
+ save(t.id,r)
+ const temp=el(document.createDocumentFragment(),'div');renderStats(temp)
+ const oldPath=$('pathD');host.querySelector('.dhead').replaceWith(temp.children[0]);host.querySelector('.dmetrics').replaceWith(temp.children[0]);oldPath.nextElementSibling.replaceWith(temp.lastElementChild);oldPath.replaceWith(temp.children[0])
+ refresh();top.firstChild.textContent=items.filter(x=>state[x.id]?.ok).length+' / '+items.length+' completed'
+ }
+ function nextButton(){
+ const n=items.findIndex((x,i)=>i>j&&!state[x.id]?.ok)
+ const next=review?j+1:n>=0?n:items.findIndex(x=>!state[x.id]?.ok)
+ buttons(buttonsArea,next<0||next>=items.length?'Finish set':'Continue →',()=>{
+ if(next<0||next>=items.length){paint();const c=$('questionD');if(c){c.replaceChildren();el(c,'h2','Set complete');buttons(c,'View progress',()=>show('progress'));buttons(c,'Review mistakes',()=>go('Review'))}return}
+ ask(next);box.scrollIntoView({block:'nearest'})},true)
+ }
+ function check(value){
+ if(!value.trim())return
+ area.querySelectorAll('input,textarea,button').forEach(n=>n.disabled=true)
+ buttonsArea.replaceChildren()
+ const normalize=x=>clean(x).replace(/[.,!?]/g,'').replace(/[-\s]+/g,' ').trim()
+ const ok=!free&&t.a.split('|').some(x=>normalize(x)===normalize(value))
+ feedback.className='lesson'
+ el(feedback,'strong',free?'Compare with this model':ok?'✓ Correct':'Try again · '+t.a.split('|')[0],ok?'good':free?'':'bad')
+ el(feedback,'div',t.h)
+ if(free){buttons(buttonsArea,'I reviewed my response',()=>{record(true);buttonsArea.replaceChildren();nextButton()},true);buttons(buttonsArea,'Rewrite',()=>ask(j));return}
+ record(ok)
+ if(!ok){buttons(buttonsArea,'Try again',()=>ask(j),true);if(j+1<items.length)buttons(buttonsArea,'Skip for now',()=>ask(j+1))}
+ else nextButton()
+ }
+ if(t.build){
+ const tray=el(area,'div','','strip'),pile=el(area,'div'),chosen=[]
+ const tiles=t.build.map((x,k)=>buttons(pile,x,()=>{chosen.push(k);arrange()}))
+ shuffle(tiles).forEach(x=>pile.append(x))
+ const submit=buttons(buttonsArea,'Check order',()=>check(chosen.map(k=>t.build[k]).join(' ')),true)
+ function arrange(){tray.replaceChildren();if(!chosen.length)tray.textContent='Tap tiles in order. Tap again to undo.'
+ chosen.forEach((k,h)=>buttons(tray,t.build[k],()=>{chosen.splice(h,1);arrange()}))
+ tiles.forEach((tile,k)=>tile.disabled=chosen.includes(k));submit.disabled=chosen.length!==tiles.length}
+ arrange()
+ }else if(t.opts)shuffle(t.opts).forEach(x=>buttons(area,x,()=>check(x)).className='mini choice')
+ else{
+ input=el(area,free?'textarea':'input');input.placeholder=free?'Write a response, then compare it with a model.':'Your answer…';input.spellcheck=false;input.autocomplete='off'
+ if(!free)input.onkeydown=e=>{if(e.key==='Enter')check(input.value)}
+ for(const x of 'àâçéèêëîïôùûœ’')buttons(area,x,()=>{input.setRangeText(x,input.selectionStart,input.selectionEnd,'end');input.focus()})
+ buttons(buttonsArea,free?'Compare':'Check',()=>check(input.value),true)
+ }
+ if(old)el(box,'small',old.tries+' previous attempt(s) · '+(old.self?'Self-reviewed':old.first?'Correct on first try':'Missed on first try'))
+ }
+ jump.onchange=()=>ask(jump.selectedIndex)
+ const first=items.findIndex(x=>!state[x.id]?.ok)
+ ask(review?0:ptr<items.length&&ptr>0?ptr:Math.max(0,first))
+}
+window.courseReport=p=>{
+ if(!L)return
+ const d=el(p,'div','','lesson');el(d,'h3','Course book · Dossier 0')
+ L.forEach((l,n)=>{const r=summary(n),b=el(d,'div','','line');buttons(b,l.title,()=>{show('course');go('Read',n)});el(b,'span',r.done+' / '+r.max+' · '+fraction(r.hits,r.scored.length)+' first try · '+missed(n).length+' to review');const bar=el(d,'progress');bar.max=r.max;bar.value=r.done})
+}
+})()
 
 if(!configured){setAuthStatus('Setup required: add your Firebase web app configuration in this file, then publish it to GitHub.',true)}
 else{
