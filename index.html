@@ -19,9 +19,9 @@ input,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padd
 button:disabled{opacity:.45;cursor:not-allowed}.feedback{min-height:48px;margin:14px 0 4px;font-weight:650}.good{color:var(--green)}.bad{color:var(--red)}.hint{color:var(--muted);font-size:.9rem}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.hidden{display:none!important}
 textarea{min-height:180px;resize:vertical}.help{background:var(--pale);padding:12px 14px;border-radius:12px;color:#40566f;font-size:.9rem;margin:12px 0 18px}
-.wordlist{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.word{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf1f5}.word small{color:var(--muted)}
+.category-select{width:100%;margin:7px 0 10px}.category-create{display:flex;gap:9px;margin-top:10px}.category-create input{flex:1;min-width:0}.history{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}.history-row{display:grid;grid-template-columns:1fr 1.2fr auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid #edf1f5;font-size:.92rem}.history-row small{display:block;color:var(--muted)}.result-good{color:var(--green);font-weight:750}.result-bad{color:var(--red);font-weight:750}.wordlist{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.word{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #edf1f5}.word small{color:var(--muted)}
 .notice{font-size:.88rem;color:var(--muted);margin-top:18px}.auth{max-width:470px;margin:22px auto}.auth h2{margin-top:0}.auth input{margin:7px 0 12px}.auth .btn{width:100%;margin-top:8px}.account{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}.account .email{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}.status{font-size:.9rem;min-height:24px;margin:8px 0}.pill{background:#e8f5ee;color:#16794b;border-radius:999px;padding:4px 9px;font-size:.8rem;font-weight:700}
-@media(max-width:520px){main{padding:20px 13px 40px}.answer-row{flex-direction:column}.answer-row .btn{width:100%}.tabs .tab{flex:1;padding:10px 8px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:1.2rem}}
+@media(max-width:520px){main{padding:20px 13px 40px}.category-create{flex-direction:column}.history-row{grid-template-columns:1fr;gap:2px}.answer-row{flex-direction:column}.answer-row .btn{width:100%}.tabs .tab{flex:1;padding:10px 8px}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:1.2rem}}
 </style>
 </head>
 <body>
@@ -43,23 +43,36 @@ textarea{min-height:180px;resize:vertical}.help{background:var(--pale);padding:1
   <div class="account"><span class="pill">Cloud sync enabled</span><span class="email" id="accountEmail"></span><button class="btn secondary" id="signOut">Sign out</button></div>
   <nav class="tabs" aria-label="App sections"><button class="tab active" id="practiceTab">Practice</button><button class="tab" id="addTab">Add words</button></nav>
   <section class="panel" id="practicePanel">
-    <div class="stats"><div class="stat"><b id="total">0</b><span>Words in your list</span></div><div class="stat"><b id="correct">0</b><span>Correct this session</span></div><div class="stat"><b id="attempts">0</b><span>Attempts this session</span></div></div>
+    <div class="stats"><div class="stat"><b id="total">0</b><span>Words in selected practice</span></div><div class="stat"><b id="correct">0</b><span>Correct attempts</span></div><div class="stat"><b id="incorrect">0</b><span>Incorrect attempts</span></div></div>
+    <label for="practiceCategory"><b>Practice category</b></label>
+    <select id="practiceCategory" class="category-select" aria-label="Choose a category to practise"></select>
+    <p class="hint" id="queueStatus">Every word will be asked before the session finishes.</p>
     <div id="emptyState"><h2>Your first words are waiting!</h2><p class="hint">Add French words and their English meanings to begin.</p><button class="btn" id="emptyAdd">Add my first words</button></div>
     <div id="quiz" class="hidden"><div class="prompt-label">Translate into French</div><div class="prompt" id="question">—</div>
       <form id="answerForm"><div class="answer-row"><input id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the French word…" aria-label="Your French spelling" required><button class="btn" type="submit">Check spelling</button></div></form>
-      <div class="feedback" id="feedback" aria-live="polite"></div><div class="actions"><button class="btn secondary" id="next" disabled>Next word →</button><button class="btn secondary" id="reveal">Show answer</button></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div><div class="actions"><button class="btn secondary" id="reveal">Show answer (counts as incorrect)</button><button class="btn secondary" id="restartPractice">Restart this practice</button></div>
       <p class="hint">Accents matter: é is different from e. Uppercase and lowercase do not matter.</p>
+    </div>
+    <div class="history">
+      <h3>Words attempted this session <span class="hint" id="historyCount">(0)</span></h3>
+      <p class="hint">Every submitted answer is listed here, including repeated attempts.</p>
+      <div id="sessionHistory"><p class="hint">No attempts yet.</p></div>
     </div>
   </section>
   <section class="panel hidden" id="addPanel">
-    <h2>Add French vocabulary</h2><p class="hint">One word per line, in this format:</p><div class="help"><b>bonjour | hello</b><br>maison | house<br>école | school</div>
+    <h2>Add French vocabulary</h2>
+    <label for="wordCategory"><b>Save words in category</b></label>
+    <select id="wordCategory" class="category-select"></select>
+    <div class="category-create"><input id="newCategory" type="text" placeholder="Or create a new category name…" aria-label="New category name"><button class="btn secondary" id="createCategory" type="button">Create category</button></div>
+    <p class="hint" id="categoryFeedback" aria-live="polite"></p>
+    <p class="hint">One word per line, in this format:</p><div class="help"><b>bonjour | hello</b><br>maison | house<br>école | school</div>
     <textarea id="wordInput" placeholder="bonjour | hello&#10;maison | house&#10;école | school"></textarea>
     <div class="actions"><button class="btn" id="saveWords">Save words to my account</button><button class="btn secondary" id="cancelAdd">Back to practice</button></div>
     <p class="feedback" id="addFeedback" aria-live="polite"></p>
     <div class="wordlist"><h3>Your saved words <span class="hint" id="listCount"></span></h3><div id="wordList"></div></div>
   </section>
 </div>
-<p class="notice">Your vocabulary is stored in your private Firebase account and syncs when you sign in on another device. Keep your login details private.</p>
+<p class="notice">Your vocabulary and categories are stored in your private Firebase account and sync when you sign in on another device. Each practice round covers every word in the selected category; missed words return to the queue. Keep your login details private.</p>
 </main>
 
 <!-- Firebase web SDK. Replace the configuration below with your own Firebase project settings. -->
@@ -67,7 +80,7 @@ textarea{min-height:180px;resize:vertical}.help{background:var(--pale);padding:1
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-/* STEP: Paste the Firebase web app config from Firebase console here. */
+/* Existing Firebase web app configuration retained from your uploaded file. */
 const firebaseConfig = {
   apiKey: "AIzaSyDpycI8PJTIG1jtgG4YvcqiQMOW6AgkaeM",
   authDomain: "french-word-trainer.firebaseapp.com",
@@ -76,26 +89,159 @@ const firebaseConfig = {
 };
 const configured = firebaseConfig.apiKey !== "PASTE_API_KEY_HERE" &&
                    firebaseConfig.projectId !== "PASTE_PROJECT_ID_HERE";
-let auth=null, db=null, user=null, words=[], current=null, previous=null, answered=false, correct=0, attempts=0;
+let auth=null, db=null, user=null, words=[], categories=[], current=null;
+let queue=[], selectedCategory="__all__", correct=0, incorrect=0, sessionHistory=[];
+let advanceTimer=null;
 const $=id=>document.getElementById(id);
-function norm(s){return s.trim().toLocaleLowerCase('fr-FR').normalize('NFC')}
+function norm(s){return String(s||'').trim().toLocaleLowerCase('fr-FR').normalize('NFC')}
 function setAuthStatus(s,bad=false){$('authStatus').textContent=s;$('authStatus').className='status '+(bad?'bad':'good')}
 function friendlyError(e){const c=e&&e.code||'';return ({'auth/email-already-in-use':'That email already has an account. Try signing in.','auth/invalid-email':'Please enter a valid email address.','auth/weak-password':'Choose a password with at least 6 characters.','auth/invalid-credential':'Email or password is incorrect.','auth/user-not-found':'No account was found for that email.','auth/wrong-password':'Email or password is incorrect.','auth/too-many-requests':'Too many attempts. Please wait and try again.'})[c]||((e&&e.message)||'Something went wrong. Please try again.')}
 function show(which){const p=which==='practice';$('practicePanel').classList.toggle('hidden',!p);$('addPanel').classList.toggle('hidden',p);$('practiceTab').classList.toggle('active',p);$('addTab').classList.toggle('active',!p);if(!p)renderList()}
-function stats(){$('total').textContent=words.length;$('correct').textContent=correct;$('attempts').textContent=attempts}
-function pickWord(){if(!words.length){current=null;$('emptyState').classList.remove('hidden');$('quiz').classList.add('hidden');stats();return}let pool=words.filter(w=>w.fr!==previous);if(!pool.length)pool=words;current=pool[Math.floor(Math.random()*pool.length)];previous=current.fr;answered=false;$('emptyState').classList.add('hidden');$('quiz').classList.remove('hidden');$('question').textContent=current.en;$('answer').value='';$('answer').disabled=false;$('answer').focus();$('feedback').textContent='';$('feedback').className='feedback';$('next').disabled=true;stats()}
-function checkAnswer(e){e.preventDefault();if(!current||answered||!$('answer').value.trim())return;answered=true;attempts++;$('answer').disabled=true;$('next').disabled=false;if(norm($('answer').value)===norm(current.fr)){correct++;$('feedback').textContent='✓ Correct! '+current.fr;$('feedback').className='feedback good'}else{$('feedback').textContent='Not quite. Correct spelling: '+current.fr;$('feedback').className='feedback bad'}stats()}
-async function loadWords(){const snap=await db.collection('users').doc(user.uid).collection('words').orderBy('createdAt').get();words=snap.docs.map(d=>({id:d.id,...d.data()}));}
-async function saveCloudWord(fr,en){return db.collection('users').doc(user.uid).collection('words').add({fr,en,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}
-async function startApp(u){user=u;$('authPanel').classList.add('hidden');$('app').classList.remove('hidden');$('accountEmail').textContent=u.email||'';try{await loadWords();const local=JSON.parse(localStorage.getItem('french-word-trainer-v1')||'[]');if(words.length===0&&local.length>0&&confirm('We found '+local.length+' words saved in this browser. Would you like to copy them into your new cloud account?')){for(const w of local){if(w.fr&&w.en)await saveCloudWord(w.fr,w.en)}await loadWords()}pickWord();}catch(e){alert('Could not load your cloud vocabulary: '+friendlyError(e));}}
+function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function selectedWords(){return selectedCategory==='__all__'?words:words.filter(w=>norm(w.category||'Uncategorized')===norm(selectedCategory))}
+function stats(){$('total').textContent=selectedWords().length;$('correct').textContent=correct;$('incorrect').textContent=incorrect;$('queueStatus').textContent=queue.length+' word(s) left in this round. Missed words return to the end of the queue.'}
+function renderHistory(){
+  $('historyCount').textContent='('+sessionHistory.length+')';
+  const host=$('sessionHistory');host.innerHTML='';
+  if(!sessionHistory.length){host.innerHTML='<p class="hint">No attempts yet.</p>';return}
+  sessionHistory.forEach((item,index)=>{
+    const row=document.createElement('div');row.className='history-row';
+    const word=document.createElement('div');word.textContent=item.fr;
+    const answer=document.createElement('div');answer.textContent='Your answer: '+item.answer;
+    const result=document.createElement('div');result.className=item.correct?'result-good':'result-bad';result.textContent=item.correct?'Correct':'Incorrect';
+    const time=document.createElement('small');time.textContent='Attempt '+(index+1)+' · '+item.category;
+    word.appendChild(time);row.append(word,answer,result);host.appendChild(row);
+  });
+}
+function renderCategoryOptions(){
+  const opts=[{value:'__all__',label:'All categories ('+words.length+')'},...categories.map(c=>({value:c,label:c+' ('+words.filter(w=>norm(w.category||'Uncategorized')===norm(c)).length+')'}))];
+  for(const id of ['practiceCategory','wordCategory']){
+    const el=$(id);if(!el)continue;const previousValue=el.value;
+    el.innerHTML='';
+    if(id==='wordCategory') opts.slice(1).forEach(o=>{const op=document.createElement('option');op.value=o.value;op.textContent=o.label;el.appendChild(op)});
+    else opts.forEach(o=>{const op=document.createElement('option');op.value=o.value;op.textContent=o.label;el.appendChild(op)});
+    if(id==='wordCategory'&&!categories.length){const op=document.createElement('option');op.value='Uncategorized';op.textContent='Uncategorized';el.appendChild(op)}
+    const desired=id==='practiceCategory'?selectedCategory:(categories.includes(previousValue)?previousValue:(categories[0]||'Uncategorized'));
+    if([...el.options].some(o=>o.value===desired))el.value=desired;
+  }
+}
+function finishSession(){
+  current=null;$('quiz').classList.add('hidden');$('emptyState').classList.remove('hidden');
+  $('emptyState').innerHTML='<h2>Practice round complete! 🎉</h2><p class="hint">Every word in this selection has been answered correctly.</p><p><b>'+correct+'</b> correct attempt(s), <b>'+incorrect+'</b> incorrect attempt(s).</p><button class="btn" id="againButton">Practise this category again</button>';
+  $('againButton').onclick=startPractice;stats();renderHistory();
+}
+function showCurrent(){
+  if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null}
+  if(!queue.length){finishSession();return}
+  current=queue.shift();$('emptyState').classList.add('hidden');$('quiz').classList.remove('hidden');
+  $('question').textContent=current.en;$('answer').value='';$('answer').disabled=false;$('answer').focus();
+  $('feedback').textContent='';$('feedback').className='feedback';stats();
+}
+function startPractice(){
+  if(advanceTimer){clearTimeout(advanceTimer);advanceTimer=null}
+  const pool=selectedWords();correct=0;incorrect=0;sessionHistory=[];renderHistory();
+  queue=shuffle(pool);if(!pool.length){current=null;$('quiz').classList.add('hidden');$('emptyState').classList.remove('hidden');$('emptyState').innerHTML='<h2>No words in this selection yet.</h2><p class="hint">Add words to this category, or choose another category.</p><button class="btn" id="emptyAddAgain">Add words</button>';$('emptyAddAgain').onclick=()=>show('add');stats();return}
+  $('emptyState').innerHTML='<h2>Your first words are waiting!</h2><p class="hint">Add French words and their English meanings to begin.</p><button class="btn" id="emptyAdd">Add my first words</button>';$('emptyAdd').onclick=()=>show('add');
+  showCurrent();stats();
+}
+function recordAttempt(answer,isCorrect,wasReveal=false){
+  const submitted=wasReveal?'(answer revealed)':answer.trim();
+  sessionHistory.push({fr:current.fr,answer:submitted,correct:isCorrect,category:current.category||'Uncategorized'});
+  if(isCorrect)correct++;else incorrect++;
+  renderHistory();stats();
+}
+function checkAnswer(e){
+  e.preventDefault();if(!current||!$('answer').value.trim())return;
+  const entered=$('answer').value;
+  const isCorrect=norm(entered)===norm(current.fr);
+  recordAttempt(entered,isCorrect);
+  if(isCorrect){
+    $('answer').disabled=true;$('feedback').textContent='✓ Correct! '+current.fr+' — moving to the next word…';$('feedback').className='feedback good';
+    advanceTimer=setTimeout(()=>{advanceTimer=null;showCurrent()},900);
+  }else{
+    $('feedback').textContent='Not quite. Try again — this word will return if still missed.';$('feedback').className='feedback bad';
+    $('answer').value='';$('answer').focus();
+  }
+  stats();
+}
+async function loadWords(){
+  const snap=await db.collection('users').doc(user.uid).collection('words').get();
+  const all=snap.docs.map(d=>({id:d.id,...d.data()}));
+  words=all.filter(w=>w.kind!=='category').map(w=>({...w,category:w.category||'Uncategorized'}));
+  categories=[...new Set(all.filter(w=>w.kind==='category').map(w=>w.name).filter(Boolean))];
+  words.forEach(w=>{if(!categories.some(c=>norm(c)===norm(w.category)))categories.push(w.category)});
+  categories.sort((a,b)=>a.localeCompare(b));
+  renderCategoryOptions();
+}
+async function saveCloudWord(fr,en,category){return db.collection('users').doc(user.uid).collection('words').add({fr,en,category,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}
+async function startApp(u){
+  user=u;$('authPanel').classList.add('hidden');$('app').classList.remove('hidden');$('accountEmail').textContent=u.email||'';
+  try{
+    await loadWords();
+    const local=JSON.parse(localStorage.getItem('french-word-trainer-v1')||'[]');
+    if(words.length===0&&local.length>0&&confirm('We found '+local.length+' words saved in this browser. Would you like to copy them into your cloud account?')){
+      for(const w of local){if(w.fr&&w.en)await saveCloudWord(w.fr,w.en,'Uncategorized')}
+      await loadWords();
+    }
+    startPractice();
+  }catch(e){alert('Could not load your cloud vocabulary: '+friendlyError(e))}
+}
 $('signIn').onclick=async()=>{if(!configured){setAuthStatus('Firebase is not configured yet. Follow the setup steps to add your Firebase project settings.',true);return}try{await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value)}catch(e){setAuthStatus(friendlyError(e),true)}};
 $('createAccount').onclick=async()=>{if(!configured){setAuthStatus('Firebase is not configured yet. Follow the setup steps to add your Firebase project settings.',true);return}try{await auth.createUserWithEmailAndPassword($('email').value.trim(),$('password').value)}catch(e){setAuthStatus(friendlyError(e),true)}};
 $('resetPassword').onclick=async()=>{if(!configured){setAuthStatus('Firebase is not configured yet. Follow the setup steps to add your Firebase project settings.',true);return}try{await auth.sendPasswordResetEmail($('email').value.trim());setAuthStatus('Password reset email sent. Check your inbox.')}catch(e){setAuthStatus(friendlyError(e),true)}};
-$('signOut').onclick=()=>auth.signOut();$('practiceTab').onclick=()=>show('practice');$('addTab').onclick=()=>show('add');$('emptyAdd').onclick=()=>show('add');$('cancelAdd').onclick=()=>show('practice');
-$('answerForm').onsubmit=checkAnswer;$('next').onclick=pickWord;
-$('reveal').onclick=()=>{if(!current||answered)return;answered=true;attempts++;$('answer').disabled=true;$('next').disabled=false;$('feedback').textContent='Answer: '+current.fr;$('feedback').className='feedback';stats()};
-function renderList(){$('listCount').textContent='('+words.length+')';$('wordList').innerHTML='';if(!words.length){$('wordList').textContent='No words saved yet.';return}words.forEach(w=>{const row=document.createElement('div');row.className='word';const left=document.createElement('span');left.textContent=w.fr+' — '+w.en;const del=document.createElement('button');del.className='btn danger';del.textContent='Remove';del.style.padding='6px 10px';del.style.fontSize='.85rem';del.onclick=async()=>{if(!confirm('Remove '+w.fr+' from your cloud word list?'))return;await db.collection('users').doc(user.uid).collection('words').doc(w.id).delete();words=words.filter(x=>x.id!==w.id);renderList();pickWord()};row.append(left,del);$('wordList').append(row)})}
-$('saveWords').onclick=async()=>{const lines=$('wordInput').value.split(/\r?\n/);let added=0,skipped=0;$('saveWords').disabled=true;try{for(const line of lines){if(!line.trim())continue;const p=line.split('|');if(p.length<2||!p[0].trim()||!p.slice(1).join('|').trim()){skipped++;continue}const fr=p[0].trim(),en=p.slice(1).join('|').trim();if(words.some(w=>norm(w.fr)===norm(fr))){skipped++;continue}await saveCloudWord(fr,en);added++}await loadWords();$('wordInput').value='';$('addFeedback').textContent=added+' word(s) saved to your account. '+(skipped?skipped+' line(s) skipped (invalid or already saved).':'');renderList();pickWord()}catch(e){$('addFeedback').textContent='Could not save: '+friendlyError(e)}finally{$('saveWords').disabled=false}};
-if(!configured){setAuthStatus('Setup required: add your Firebase web app configuration in this file, then publish it to GitHub.',true)}else{try{firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.onAuthStateChanged(u=>{if(u)startApp(u);else{$('app').classList.add('hidden');$('authPanel').classList.remove('hidden');user=null}})}catch(e){setAuthStatus('Firebase setup error: '+e.message,true)}}
+$('signOut').onclick=()=>auth.signOut();
+$('practiceTab').onclick=()=>show('practice');$('addTab').onclick=()=>show('add');$('emptyAdd').onclick=()=>show('add');$('cancelAdd').onclick=()=>show('practice');
+$('answerForm').onsubmit=checkAnswer;
+$('reveal').onclick=()=>{if(!current)return;recordAttempt('',false,true);$('feedback').textContent='Answer: '+current.fr+' — this word will be practised again.';$('feedback').className='feedback bad';$('answer').value='';$('answer').focus();stats()};
+$('restartPractice').onclick=startPractice;
+$('practiceCategory').onchange=e=>{selectedCategory=e.target.value;startPractice()};
+$('createCategory').onclick=async()=>{
+  const name=$('newCategory').value.trim();if(!name){$('categoryFeedback').textContent='Enter a category name first.';return}
+  if(categories.some(c=>norm(c)===norm(name))){$('categoryFeedback').textContent='That category already exists.';return}
+  $('createCategory').disabled=true;
+  try{
+    await db.collection('users').doc(user.uid).collection('words').add({kind:'category',name,createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    await loadWords();$('wordCategory').value=name;$('newCategory').value='';$('categoryFeedback').textContent='Category "'+name+'" created.'; 
+  }catch(e){$('categoryFeedback').textContent='Could not create category: '+friendlyError(e)}
+  finally{$('createCategory').disabled=false}
+};
+function renderList(){
+  $('listCount').textContent='('+words.length+')';$('wordList').innerHTML='';
+  if(!words.length){$('wordList').textContent='No words saved yet.';return}
+  const groups={};words.forEach(w=>(groups[w.category||'Uncategorized']??=[]).push(w));
+  Object.keys(groups).sort((a,b)=>a.localeCompare(b)).forEach(category=>{
+    const heading=document.createElement('h4');heading.textContent=category+' ('+groups[category].length+')';$('wordList').appendChild(heading);
+    groups[category].forEach(w=>{
+      const row=document.createElement('div');row.className='word';
+      const left=document.createElement('span');left.textContent=w.fr+' — '+w.en;
+      const del=document.createElement('button');del.className='btn danger';del.textContent='Remove';del.style.padding='6px 10px';del.style.fontSize='.85rem';
+      del.onclick=async()=>{if(!confirm('Remove '+w.fr+' from your cloud word list?'))return;await db.collection('users').doc(user.uid).collection('words').doc(w.id).delete();words=words.filter(x=>x.id!==w.id);categories=categories.filter(c=>words.some(x=>norm(x.category)===norm(c))||c!=='Uncategorized');renderCategoryOptions();renderList();startPractice()};
+      row.append(left,del);$('wordList').append(row);
+    });
+  });
+}
+$('saveWords').onclick=async()=>{
+  const lines=$('wordInput').value.split(/\r?\n/);let added=0,skipped=0;
+  const category=$('wordCategory').value||'Uncategorized';$('saveWords').disabled=true;
+  try{
+    for(const line of lines){
+      if(!line.trim())continue;const p=line.split('|');
+      if(p.length<2||!p[0].trim()||!p.slice(1).join('|').trim()){skipped++;continue}
+      const fr=p[0].trim(),en=p.slice(1).join('|').trim();
+      if(words.some(w=>norm(w.fr)===norm(fr))){skipped++;continue}
+      await saveCloudWord(fr,en,category);added++;
+    }
+    await loadWords();$('wordInput').value='';$('addFeedback').textContent=added+' word(s) saved in "'+category+'". '+(skipped?skipped+' line(s) skipped (invalid or already saved).':'');
+    renderList();startPractice();
+  }catch(e){$('addFeedback').textContent='Could not save: '+friendlyError(e)}
+  finally{$('saveWords').disabled=false}
+};
+if(!configured){setAuthStatus('Setup required: add your Firebase web app configuration in this file, then publish it to GitHub.',true)}
+else{
+  try{
+    firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();
+    auth.onAuthStateChanged(u=>{if(u)startApp(u);else{$('app').classList.add('hidden');$('authPanel').classList.remove('hidden');user=null}});
+  }catch(e){setAuthStatus('Firebase setup error: '+e.message,true)}
+}
 </script>
 </body></html>
